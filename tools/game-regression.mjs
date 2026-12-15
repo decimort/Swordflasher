@@ -265,7 +265,7 @@ test('title click, credits, escape and play', () => {
   assert.deepEqual(routes,['Credits','STARTING_MENU','Gameplay']);
 });
 
-test('controls screen opens via Up, Escape returns, and right click attacks', () => {
+test('controls screen opens via Up, Escape returns, and left click attacks', () => {
   const events = {}, routes = [];
   const runtime = {layout:{name:'STARTING_MENU'}, objects:{PlayButton:{getFirstInstance:()=>null},CreditsButton:{getFirstInstance:()=>null},ControlsButton:{getFirstInstance:()=>null},BackButton:{getFirstInstance:()=>null}},
     addEventListener:(k,v)=>events[k]=v, goToLayout:n=>routes.push(n)};
@@ -278,6 +278,6 @@ test('controls screen opens via Up, Escape returns, and right click attacks', ()
   events.keydown({code:'Escape'});
   assert.deepEqual(routes,['Controls','STARTING_MENU']);
   const attack = sheet.events.find(e=>e.conditions.some(c=>c.id==='on-click'));
-  assert.equal(attack.conditions[0].parameters['mouse-button'],'right');
+  assert.equal(attack.conditions[0].parameters['mouse-button'],'left');
   assert.match(JSON.stringify(attack.actions), /attack/);
 });
