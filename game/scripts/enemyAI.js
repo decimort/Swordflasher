@@ -19,6 +19,7 @@ export function updateEnemy(runtime, entity, sprite, player, definition) {
     (entity.x - light.x) / Math.max(1, Math.abs(light.width) / 2),
     (entity.y + definition.hurtboxOffsetY - light.y) / Math.max(1, Math.abs(light.height) / 2)
   ) <= 1;
+  if (lit) state.alertUntil = runtime.gameTime + 2.5;
   const distance = Math.hypot(player.x - entity.x, player.y - entity.y);
   if (entity.instVars.State === "idle") {
     animate(sprite, definition.animations.idle);
@@ -37,13 +38,33 @@ export function updateEnemy(runtime, entity, sprite, player, definition) {
       if (sprite) sprite.setAnimation(definition.animations.attack, "beginning");
       return;
     }
-    if (!lit) {
+    if (!lit && runtime.gameTime >= (state.alertUntil ?? 0)) {
       pf.stop();
       entity.instVars.State = "idle";
       animate(sprite, definition.animations.idle);
       return;
     }
     animate(sprite, definition.animations.walk);
+    // Move immediately in clear space. Keep pathfinding for blocked routes.
+    if (!pf.isMoving && runtime.dt > 0) {
+      const travel = Math.min(distance - definition.attackRange, definition.runSpeed * runtime.dt);
+      const dx = (player.x - entity.x) / distance;
+      const dy = (player.y - entity.y) / distance;
+      let remaining = travel;
+      while (remaining > 0) {
+        const step = Math.min(remaining, 6);
+        const x = entity.x, y = entity.y;
+        entity.x += dx * step;
+        entity.y += dy * step;
+        if (entity.testOverlapSolid()) {
+          entity.x = x;
+          entity.y = y;
+          break;
+        }
+        remaining -= step;
+      }
+      if (remaining <= 0) return;
+    }
     entity.instVars.PathCooldown -= runtime.dt;
     if (entity.instVars.PathCooldown <= 0 && !state.pathPending) {
       entity.instVars.PathCooldown = definition.pathInterval;

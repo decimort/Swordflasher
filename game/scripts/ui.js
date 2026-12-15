@@ -4,7 +4,7 @@ export function updateEntityBar(runtime, entity, barType, offsetX, offsetY) {
   let frame = (state.BarUid != null ? runtime.getInstanceByUid(state.BarUid) : null);
   let fill = (state.FillUid != null ? runtime.getInstanceByUid(state.FillUid) : null);
   if (!frame) {
-    frame = runtime.objects[barType].createInstance("HealthUI", entity.x, entity.y);
+    frame = runtime.objects[barType].createInstance("world", entity.x, entity.y);
     state.BarUid = frame.uid;
     frame.width = 120;
     frame.height = 18;
@@ -14,7 +14,7 @@ export function updateEntityBar(runtime, entity, barType, offsetX, offsetY) {
     state.DisplayHP = entity.instVars.HP ?? state.MaxHP;
   }
   if (!fill) {
-    fill = runtime.objects.HealthFill.createInstance("HealthUI", entity.x, entity.y);
+    fill = runtime.objects.HealthFill.createInstance("world", entity.x, entity.y);
     state.FillUid = fill.uid;
     fill.width = 120;
     fill.height = 18;

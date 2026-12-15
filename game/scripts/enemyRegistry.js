@@ -7,7 +7,7 @@ export const ENEMY_TYPES = [{
   maxHP: 100, spriteScale: 3, facesLeft: true, colliderWidth: 72, colliderHeight: 36,
   hurtboxWidth: 100, hurtboxHeight: 130, hurtboxOffsetY: -62, barOffsetY: -175,
   damage: 15, attackDuration: 1.4, hitFraction: 0.6, attackRange: 96,
-  detectionRange: 500, pathInterval: 0.25,
+  runSpeed: 260, pathInterval: 0.25,
   animations: { idle: "Idle", walk: "Massacre", attack: "Attack", dead: "death" }
 }];
 

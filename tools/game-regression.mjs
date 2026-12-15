@@ -72,6 +72,7 @@ function runtimeFixture() {
       moveToTop() { this.z = ++z; },
       createMesh() {},
       setMeshPoint(col, row, options) { this.mesh[col + ':' + row] = options; },
+      testOverlapSolid() { return null; },
       testOverlap(other) { return this.isCollisionEnabled && other.isCollisionEnabled; },
       destroy() { instances.delete(this.uid); types.get(type).splice(types.get(type).indexOf(this), 1); }
     };
@@ -208,6 +209,15 @@ test('light triggers pursuit, melee lands once and live bodies block until death
   assert.equal(enemy.instVars.State, 'idle');
   enemy.x = player.x + 180; runtime.advance();
   assert.equal(enemy.instVars.State, 'massacre');
+  assert.ok(enemy.x < player.x + 180);
+  const x = enemy.x;
+  light.opacity = 0;
+  runtime.advance(0.1);
+  assert.ok(enemy.x < x);
+  const blocked = enemy.x;
+  enemy.testOverlapSolid = () => ({});
+  runtime.advance(0.1);
+  assert.equal(enemy.x, blocked);
   enemy.x = player.x + 80; runtime.advance();
   assert.equal(enemy.instVars.State, 'attack');
   runtime.advance(0.85); runtime.advance(0.1);

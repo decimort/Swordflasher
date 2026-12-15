@@ -29,6 +29,9 @@ runOnStartup(runtime => {
       const state = getEntityState(entity);
       const sprite = runtime.getInstanceByUid(entity.instVars.SpriteUid);
       const hurtbox = runtime.getInstanceByUid(entity.instVars.HBUid);
+      if (entity.instVars.State !== "dead") {
+        (definition.updateAI ?? updateEnemy)(runtime, entity, sprite, player, definition);
+      }
       if (sprite) {
         sprite.x = entity.x;
         sprite.y = entity.y;
@@ -48,7 +51,6 @@ runOnStartup(runtime => {
         }
         continue;
       }
-      (definition.updateAI ?? updateEnemy)(runtime, entity, sprite, player, definition);
       if (sprite) sprite.colorRgb = runtime.gameTime < state.flashUntil ? [1, 0.4, 0.4] : [1, 1, 1];
       updateEntityBar(runtime, entity, "EnemyHPbar", 0, definition.barOffsetY);
       const dx = entity.instVars.State === "attack" ? player.x - entity.x : entity.x - (state.PrevX ?? entity.x);
