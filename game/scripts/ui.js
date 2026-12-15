@@ -1,30 +1,52 @@
 import { getEntityState } from "./entityState.js";
-export function updateEntityBar(runtime, entity, barObjName, offsetX, offsetY) {
-  if (!getEntityState(entity).BarUid || getEntityState(entity).BarUid === 0) {
-    const bar = runtime.objects[barObjName].createInstance("world", entity.x + offsetX, entity.y + offsetY);
-    getEntityState(entity).BarUid = bar.uid;
-    getEntityState(entity).MaxHP = getEntityState(entity).MaxHP ?? 100;
-    getEntityState(entity).DisplayHP = entity.instVars.HP ?? 100;
+export function updateEntityBar(runtime, entity, barType, offsetX, offsetY) {
+  const state = getEntityState(entity);
+  let frame = runtime.getInstanceByUid(state.BarUid);
+  let fill = runtime.getInstanceByUid(state.FillUid);
+  if (!frame) {
+    frame = runtime.objects[barType].createInstance("world", entity.x, entity.y);
+    state.BarUid = frame.uid;
+    frame.width = 120;
+    frame.height = 18;
+    frame.isVisible = true;
+    frame.isCollisionEnabled = false;
+    state.MaxHP ??= Math.max(1, entity.instVars.HP ?? 100);
+    state.DisplayHP = entity.instVars.HP ?? state.MaxHP;
   }
-
-  const bar = runtime.getInstanceByUid(getEntityState(entity).BarUid);
-  if (!bar) return;
-
-  bar.x = entity.x + offsetX;
-  bar.y = entity.y + offsetY;
-
-  const realHP = entity.instVars.HP ?? 100;
-  const displayHP = getEntityState(entity).DisplayHP ?? realHP;
-  getEntityState(entity).DisplayHP = displayHP + (realHP - displayHP) * Math.min(1, 10 * runtime.dt);
-
-  const baseWidth = 100;
-  let hpPercent = Math.min(1, Math.max(0, getEntityState(entity).DisplayHP / Math.max(1, getEntityState(entity).MaxHP)));
-
-  bar.width = baseWidth * hpPercent;
-  bar.colorRgb = [1, 0.2, 0.2];
-
-  const lastHit = getEntityState(entity).LastDamageTime ?? 0;
-  let targetOpacity = (runtime.gameTime - lastHit > 3) ? 0.3 : 1.0;
-  bar.opacity += (targetOpacity - bar.opacity) * Math.min(1, 5 * runtime.dt);
+  if (!fill) {
+    fill = runtime.objects.HealthFill.createInstance("world", entity.x, entity.y);
+    state.FillUid = fill.uid;
+    fill.width = 120;
+    fill.height = 18;
+    fill.isCollisionEnabled = false;
+    fill.createMesh(2, 2);
+  }
+  frame.x = fill.x = entity.x + offsetX;
+  frame.y = fill.y = entity.y + offsetY;
+  const hp = Math.max(0, entity.instVars.HP ?? state.MaxHP);
+  state.DisplayHP += (hp - state.DisplayHP) * (1 - Math.exp(-12 * runtime.dt));
+  const percent = Math.min(1, Math.max(0, state.DisplayHP / state.MaxHP));
+  // Match geometry and UVs: crop the fill texture instead of squeezing its artwork.
+  const edge = (6 + 104 * percent) / 120;
+  fill.setMeshPoint(1, 0, { x: edge, y: 0, u: edge, v: 0 });
+  fill.setMeshPoint(1, 1, { x: edge, y: 1, u: edge, v: 1 });
+  fill.isVisible = percent > 0.001;
+  const target = runtime.gameTime - (state.LastDamageTime ?? 0) > 3 ? 0.65 : 1;
+  frame.opacity += (target - frame.opacity) * (1 - Math.exp(-5 * runtime.dt));
+  fill.opacity = frame.opacity;
 }
-
+export function hideEntityBar(runtime, entity) {
+  const state = getEntityState(entity);
+  for (const uid of [state.BarUid, state.FillUid]) {
+    const instance = runtime.getInstanceByUid(uid);
+    if (instance) instance.isVisible = false;
+  }
+}
+export function destroyEntityBar(runtime, entity) {
+  const state = getEntityState(entity);
+  for (const uid of [state.BarUid, state.FillUid]) {
+    const instance = runtime.getInstanceByUid(uid);
+    if (instance) instance.destroy();
+  }
+  state.BarUid = state.FillUid = 0;
+}

@@ -7,11 +7,6 @@
 	"instanceVariables": [],
 	"behaviorTypes": [
 		{
-			"behaviorId": "Pin",
-			"name": "Прикрепить",
-			"sid": 503133641700068
-		},
-		{
 			"behaviorId": "Tween",
 			"name": "Твинанимация",
 			"sid": 878413129173280

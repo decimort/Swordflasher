@@ -31,4 +31,6 @@ node --experimental-vm-modules tools/test-game.mjs
 
 Проверки используют подставные игровые объекты. Preview в Construct необходим для проверки API движка, движения, коллизий и анимаций.
 
-Старые Supernova_Project_Game*.c3p удалены из рабочего дерева по указанию пользователя; остаются в истории Git. Исходный remote команды не изменён; публикация в отдельный репозиторий ещё не выполнена.
+Старые Supernova_Project_Game*.c3p удалены из рабочего дерева по указанию пользователя; остаются в истории Git. Исходный репозиторий команды сохранён как upstream, рабочий origin — [decimort/Swordflasher](https://github.com/decimort/Swordflasher).
+
+Текущие изменения и ограничения проверки — в docs/CHANGELOG.md. Добавление врагов через общий реестр — в docs/ENEMIES.md.

@@ -1,27 +1,33 @@
-function ogre_spawn(runtime) {
-  for (const cb of runtime.objects.enemy_ogre_cb.getAllInstances()) {
-    const existingSprite = cb.instVars.SpriteUid
-      ? runtime.getInstanceByUid(cb.instVars.SpriteUid)
-      : null;
-    const existingHitbox = cb.instVars.HBUid
-      ? runtime.getInstanceByUid(cb.instVars.HBUid)
-      : null;
-    if (existingSprite && existingHitbox) continue;
-    if (cb.instVars.State === "dead") continue;
-
-    const ogre = existingSprite ?? runtime.objects.enemy_ogre.createInstance("world", cb.x, cb.y);
-    const hbox = existingHitbox ?? runtime.objects.hitbox1.createInstance("world", cb.x, cb.y);
-
-    cb.instVars.SpriteUid = ogre.uid;
-    cb.instVars.HBUid = hbox.uid;
-
-    if ("BoxUid" in ogre.instVars) {
-      ogre.instVars.BoxUid = cb.uid;
+import { enemies } from "./enemyRegistry.js";
+import { getEntityState } from "./entityState.js";
+export function spawnEnemies(runtime) {
+  for (const { entity, definition } of enemies(runtime)) {
+    if (entity.instVars.State === "dead") continue;
+    const state = getEntityState(entity);
+    if (!state.initialized) {
+      entity.instVars.HP = definition.maxHP;
+      state.initialized = true;
     }
-
-    const startAnim = cb.instVars.State === "massacre" ? "Massacre" : "Idle";
-    ogre.setAnimation(startAnim, "beginning");
+    const oldSprite = runtime.getInstanceByUid(entity.instVars.SpriteUid);
+    const oldHitbox = runtime.getInstanceByUid(entity.instVars.HBUid);
+    const sprite = oldSprite ?? runtime.objects[definition.spriteType].createInstance("world", entity.x, entity.y);
+    const hitbox = oldHitbox ?? runtime.objects[definition.hitboxType].createInstance("world", entity.x, entity.y + definition.hurtboxOffsetY);
+    entity.instVars.SpriteUid = sprite.uid;
+    entity.instVars.HBUid = hitbox.uid;
+    state.MaxHP = definition.maxHP;
+    state.DisplayHP = entity.instVars.HP;
+    state.PrevX = entity.x;
+    entity.width = definition.colliderWidth;
+    entity.height = definition.colliderHeight;
+    entity.isVisible = false;
+    entity.isCollisionEnabled = true;
+    sprite.isVisible = true;
+    sprite.isCollisionEnabled = false;
+    hitbox.isVisible = false;
+    hitbox.isCollisionEnabled = true;
+    hitbox.width = definition.hurtboxWidth;
+    hitbox.height = definition.hurtboxHeight;
+    if (!oldSprite) sprite.setAnimation(definition.animations.idle, "beginning");
   }
 }
-
-globalThis.ogre_spawn = ogre_spawn;
+globalThis.ogre_spawn = spawnEnemies;

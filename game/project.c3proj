@@ -141,7 +141,8 @@
 			"Arrow",
 			"PlayerHPbar",
 			"EnemyHPbar",
-			"Спрайт2"
+			"Спрайт2",
+			"HealthFill"
 		],
 		"subfolders": []
 	},
@@ -186,7 +187,7 @@
 					"type": "application/javascript",
 					"sid": 961986726268970,
 					"script-info": {
-						"purpose": "imports-for-events"
+						"purpose": "none"
 					}
 				},
 				{
@@ -241,6 +242,30 @@
 					"name": "timers.js",
 					"type": "application/javascript",
 					"sid": 800000000000011,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "enemyRegistry.js",
+					"type": "application/javascript",
+					"sid": 800000000000020,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "player.js",
+					"type": "application/javascript",
+					"sid": 800000000000021,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "lifecycle.js",
+					"type": "application/javascript",
+					"sid": 800000000000022,
 					"script-info": {
 						"purpose": "none"
 					}
@@ -388,7 +413,7 @@
 	},
 	"properties": {
 		"description": "2D pixel-art game developed as an UrFU IRIT-RTF Project 2026 using Construct 3",
-		"version": "Pre-Alpha_1.0",
+		"version": "Pre-Alpha_1.1",
 		"autoIncrementVersion": false,
 		"author": "",
 		"authorEmail": "",

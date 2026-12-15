@@ -31,8 +31,12 @@ export function damagePlayer(runtime, player, damage) {
   player._deathTimer = CONFIG.deathFadeSeconds;
   player.instVars.State = "dead";
   disableAllBehaviors(player);
+  getEntityState(player).pendingAction = null;
+  getEntityState(player).actionSequence = (getEntityState(player).actionSequence ?? 0) + 1;
   const body = runtime.objects.collisionbox.getFirstInstance();
   if (body) {
+    body.isCollisionEnabled = false;
+    body.behaviors["8Направлений"].stop();
     for (const name of ["8Направлений", "НастраиваемоеДвижение"]) {
       const behavior = body.behaviors[name];
       if (behavior) behavior.isEnabled = false;
@@ -50,8 +54,14 @@ export function damageEnemy(runtime, entity, damage) {
   entity.instVars.State = "dead";
   entity._deathTimer = CONFIG.deathFadeSeconds;
   disableAllBehaviors(entity);
-  if (sprite) { sprite.setAnimation("death", "beginning"); sprite.colorRgb = [1, 1, 1]; }
+  entity.isCollisionEnabled = false;
+  if (sprite) {
+    sprite.isCollisionEnabled = false;
+    disableAllBehaviors(sprite);
+    sprite.setAnimation(getEntityState(entity).definition?.animations.dead ?? "death", "beginning");
+    sprite.colorRgb = [1, 1, 1];
+  }
   const hitbox = entity.instVars.HBUid ? runtime.getInstanceByUid(entity.instVars.HBUid) : null;
-  if (hitbox && hitbox !== entity) hitbox.destroy();
+  if (hitbox && hitbox !== entity) { hitbox.isCollisionEnabled = false; hitbox.destroy(); }
   entity.instVars.HBUid = 0;
 }

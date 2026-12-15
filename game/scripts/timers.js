@@ -15,3 +15,5 @@ export function updateTimers(runtime) {
     else pending.push(task);
   }
 }
+
+export function clearTimers(runtime) { queues.delete(runtime); }
