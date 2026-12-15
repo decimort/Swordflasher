@@ -142,7 +142,12 @@
 			"PlayerHPbar",
 			"EnemyHPbar",
 			"Спрайт2",
-			"HealthFill"
+			"HealthFill",
+			"TitlePanel",
+			"PlayButton",
+			"CreditsButton",
+			"CreditsPanel",
+			"BackButton"
 		],
 		"subfolders": []
 	},
@@ -155,8 +160,8 @@
 	},
 	"layouts": {
 		"items": [
-			"Gameplay",
 			"STARTING_MENU",
+			"Gameplay",
 			"Game over",
 			"Credits"
 		],
@@ -266,6 +271,14 @@
 					"name": "lifecycle.js",
 					"type": "application/javascript",
 					"sid": 800000000000022,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "menu.js",
+					"type": "application/javascript",
+					"sid": 810000000000001,
 					"script-info": {
 						"purpose": "none"
 					}

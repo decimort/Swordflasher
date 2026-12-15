@@ -1,3 +1,4 @@
+import { installMenu } from "./menu.js";
 import { CONFIG } from "./config.js";
 import { getEntityState } from "./entityState.js";
 import { updateTimers, clearTimers } from "./timers.js";
@@ -16,6 +17,7 @@ globalThis.initializeGameplay = runtime => {
 globalThis.requestPlayerAction = requestAction;
 
 runOnStartup(runtime => {
+  installMenu(runtime);
   runtime.addEventListener("pretick", () => updatePlayer(runtime));
   runtime.addEventListener("beforeanylayoutend", () => clearTimers(runtime));
   runtime.addEventListener("tick2", () => {

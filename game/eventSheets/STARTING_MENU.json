@@ -1,27 +1,5 @@
 {
 	"name": "STARTING_MENU",
-	"events": [
-		{
-			"eventType": "block",
-			"conditions": [
-				{
-					"id": "on-start-of-layout",
-					"objectClass": "System",
-					"sid": 107110274535416
-				}
-			],
-			"actions": [
-				{
-					"id": "go-to-layout",
-					"objectClass": "System",
-					"sid": 134820878261897,
-					"parameters": {
-						"layout": "Gameplay"
-					}
-				}
-			],
-			"sid": 334272563589508
-		}
-	],
+	"events": [],
 	"sid": 493499006454179
 }

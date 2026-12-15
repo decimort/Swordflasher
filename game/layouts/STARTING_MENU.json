@@ -2,21 +2,21 @@
 	"name": "STARTING_MENU",
 	"layers": [
 		{
-			"name": "Слой 0",
+			"name": "Menu",
 			"overriden": 0,
 			"subLayers": [],
 			"instances": [
 				{
-					"type": "Спрайт2",
+					"type": "TitlePanel",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "Animation 1",
 						"initial-frame": 0,
-						"enable-collisions": true,
+						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 34,
-					"sid": 684728494571447,
+					"uid": 201,
+					"sid": 810000000000112,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -24,10 +24,78 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 363,
-						"y": 284,
-						"width": 250,
-						"height": 250,
+						"x": 640,
+						"y": 512,
+						"width": 1280,
+						"height": 1024,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "PlayButton",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 202,
+					"sid": 810000000000122,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 640,
+						"y": 570,
+						"width": 440,
+						"height": 106,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "CreditsButton",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 203,
+					"sid": 810000000000132,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 640,
+						"y": 708,
+						"width": 440,
+						"height": 106,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -53,9 +121,9 @@
 				1
 			],
 			"backgroundColor": [
-				0.3686274509803922,
-				0.3686274509803922,
-				0.3686274509803922,
+				0.04,
+				0.04,
+				0.09,
 				1
 			],
 			"isTransparent": false,
@@ -75,13 +143,13 @@
 	"sid": 348204152110187,
 	"nonworld-instances": [],
 	"effectTypes": [],
-	"width": 2560,
-	"height": 2048,
+	"width": 1280,
+	"height": 1024,
 	"unboundedScrolling": false,
 	"sampling": "auto",
 	"ambientLight": 0.03,
-	"vpX": 0.5,
-	"vpY": 0.5,
+	"vpX": 640,
+	"vpY": 512,
 	"projection": "perspective",
 	"eventSheet": "STARTING_MENU"
 }

@@ -251,3 +251,16 @@ for (const name of ['collisionbox', 'enemy_ogre_cb', 'hitbox1']) {
   assert.equal(object.animations.items[0].frames[0].originY, 0.5);
 }
 console.log('Completed ' + passed + ' regression scenarios plus JSON geometry checks. Construct Preview is still required.');
+
+test('title click, credits, escape and play', () => {
+  const events = {}, routes = [];
+  const runtime = {layout:{name:'STARTING_MENU'}, addEventListener:(k,v)=>events[k]=v,
+    objects:Object.fromEntries(['PlayButton','CreditsButton','BackButton'].map((key,i)=>[key,{getFirstInstance:()=>({x:640,y:[570,708,770][i],width:440,height:106})}])),
+    mouse:{getMouseX:()=>640,getMouseY:()=>708},goToLayout:n=>routes.push(n)};
+  modules.get('menu.js').namespace.installMenu(runtime);
+  events.afteranylayoutstart();
+  events.mousedown({button:0});
+  runtime.layout.name='Credits'; events.afteranylayoutstart(); events.keydown({code:'Escape'});
+  runtime.layout.name='STARTING_MENU'; events.afteranylayoutstart(); events.keydown({code:'Enter'});
+  assert.deepEqual(routes,['Credits','STARTING_MENU','Gameplay']);
+});
