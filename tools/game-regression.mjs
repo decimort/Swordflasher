@@ -250,7 +250,6 @@ for (const name of ['collisionbox', 'enemy_ogre_cb', 'hitbox1']) {
   assert.equal(object.animations.items[0].frames[0].collisionPoly.points.length, 16);
   assert.equal(object.animations.items[0].frames[0].originY, 0.5);
 }
-console.log('Completed ' + passed + ' regression scenarios plus JSON geometry checks. Construct Preview is still required.');
 
 test('title click, credits, escape and play', () => {
   const events = {}, routes = [];
@@ -281,3 +280,37 @@ test('controls screen opens via Up, Escape returns, and left click attacks', () 
   assert.equal(attack.conditions[0].parameters['mouse-button'],'left');
   assert.match(JSON.stringify(attack.actions), /attack/);
 });
+
+test('damage rejects invalid values and a second lethal hit cannot reset death', () => {
+  const { runtime, player } = runtimeFixture();
+  player.instVars.HP = 70;
+  for (const amount of [0, -10, NaN, Infinity]) {
+    health.damagePlayer(runtime, player, amount);
+    assert.equal(player.instVars.HP, 70);
+  }
+  health.damagePlayer(runtime, player, 100);
+  runtime.advance(0.05);
+  const remaining = player._deathTimer;
+  health.damagePlayer(runtime, player, 10);
+  assert.equal(player.instVars.HP, 0);
+  assert.equal(player._deathTimer, remaining);
+  assert.equal(player.instVars.State, 'dead');
+});
+
+test('timers ignore destroyed instances and leave nested actions for the next tick', () => {
+  const { runtime, player, create } = runtimeFixture();
+  const removed = create('Arrow');
+  const calls = [];
+  timers.schedule(runtime, removed, 0, () => calls.push('stale'));
+  removed.destroy();
+  timers.schedule(runtime, player, 0, () => {
+    calls.push('first');
+    timers.schedule(runtime, player, 0, () => calls.push('next'));
+  });
+  runtime.advance();
+  assert.deepEqual(calls, ['first']);
+  runtime.advance();
+  assert.deepEqual(calls, ['first', 'next']);
+});
+
+console.log('Completed ' + passed + ' regression scenarios plus JSON geometry checks. Construct Preview is still required.');
