@@ -1,0 +1,122 @@
+{
+	"name": "collisionbox",
+	"plugin-id": "Sprite",
+	"sid": 471564166385758,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "Xnow",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 825859626732670
+		},
+		{
+			"name": "Ynow",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 288367365941359
+		},
+		{
+			"name": "last_move_angle",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 392265497951635
+		},
+		{
+			"name": "State",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 455850326794318
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "solid",
+			"name": "Твёрдый",
+			"sid": 810089713646710
+		},
+		{
+			"behaviorId": "scrollto",
+			"name": "СледитьЗа",
+			"sid": 610869943459902
+		},
+		{
+			"behaviorId": "EightDir",
+			"name": "8Направлений",
+			"sid": 552685258894614
+		},
+		{
+			"behaviorId": "custom",
+			"name": "НастраиваемоеДвижение",
+			"sid": 703720120263986
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 52,
+						"height": 25,
+						"originX": 0.5,
+						"originY": 0.56,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5129670,
+						"collisionPoly": {
+							"points": [
+								0.06971153846153857,
+								0.24000000000000007,
+								0.21093750000000008,
+								0.09312500000000005,
+								0.32421875000000017,
+								0.026562500000000024,
+								0.5,
+								0.013749999999999998,
+								0.758413461538461,
+								0.05499999999999999,
+								0.9170673076923075,
+								0.24,
+								0.9648637820512825,
+								0.3221666666666666,
+								0.9354967948717967,
+								0.39050000000000024,
+								0.8735576923076918,
+								0.4086666666666663,
+								0.7935897435897424,
+								0.42533333333333284,
+								0.5996394230769226,
+								0.4333124999999991,
+								0.32804487179487185,
+								0.42162499999999914,
+								0.11626602564102566,
+								0.41991666666666655,
+								0.03076923076923076,
+								0.34583333333333427
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 102775132459190,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

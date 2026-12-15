@@ -1,7 +1,34 @@
-# Supernova_Project
+# Меч-факел / Supernova
 
-2D pixel-art game developed as an UrFU IRIT-RTF Project 2026 using Construct 3
+2D pixel-art игра команды «Сверхновая» на Construct 3, учебный проект УрФУ ИРИТ-РТФ 2026.
 
-# Последний и самый актуальный файл - с припиской alpha.
+- game/ — рабочие исходники Construct 3.
+- assets/ — исходные графические материалы и правила команды.
+- docs/ — контекст, аудит и порядок работы.
+- tools/ — сборка архива и проверки логики.
 
-Мануал: https://www.construct.net/en/make-games/manuals/construct-3/scripting/scripting-reference/iruntime
+## Открытие в Construct
+
+В текущем интерфейсе используйте **Open local file** и выберите свежий Supernova_*.c3p в корне этого репозитория. Архив является снимком исходников; после изменений требуется новая сборка. project.c3proj через этот пункт не открывается.
+
+## Сборка
+
+Запустите из корня в PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/Build-Project.ps1
+```
+
+Архив с датой и временем появится в корне проекта. Это упаковка исходников для Construct, не экспорт готовой игры.
+
+## Проверки
+
+При доступном Node.js:
+
+```text
+node --experimental-vm-modules tools/test-game.mjs
+```
+
+Проверки используют подставные игровые объекты. Preview в Construct необходим для проверки API движка, движения, коллизий и анимаций.
+
+Старые Supernova_Project_Game*.c3p удалены из рабочего дерева по указанию пользователя; остаются в истории Git. Исходный remote команды не изменён; публикация в отдельный репозиторий ещё не выполнена.

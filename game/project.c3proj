@@ -1,0 +1,448 @@
+{
+	"projectFormatVersion": 1,
+	"savedWithRelease": 50604,
+	"name": "Supernova_Project",
+	"runtime": "c3",
+	"useWorker": "auto",
+	"bundleAddons": false,
+	"usedAddons": [
+		{
+			"type": "plugin",
+			"id": "Audio",
+			"name": "Аудио",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Keyboard",
+			"name": "Клавиатура",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Mouse",
+			"name": "Мышь",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Sprite",
+			"name": "Спрайт",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "TiledBg",
+			"name": "Тайловый фон",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Tilemap",
+			"name": "Карта тайлов",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "EightDir",
+			"name": "8 Направлений",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Follow",
+			"name": "Следовать за",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Pathfinding",
+			"name": "Поиск пути",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Pin",
+			"name": "Прикрепить",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Tween",
+			"name": "Твин-анимация",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "custom",
+			"name": "Настраиваемое движение",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "scrollto",
+			"name": "Следить за",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "shadowcaster",
+			"name": "Тень",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "solid",
+			"name": "Твёрдый",
+			"author": "Scirra",
+			"bundled": false
+		}
+	],
+	"uniqueId": "m4oh5r6mwfd",
+	"objectTypes": {
+		"items": [
+			"Пол1",
+			"Player",
+			"Клавиатура",
+			"Mouse",
+			"КартаТайлов",
+			"List",
+			"floor1",
+			"wall_upper",
+			"ТайловыйФон3",
+			"ТайловыйФон4",
+			"wall_left",
+			"Спрайт",
+			"ТайловыйФон6",
+			"invisible_wall",
+			"wall_right",
+			"ТайловыйФон8",
+			"glowing",
+			"Аудио",
+			"collisionbox",
+			"wall_low",
+			"enemy_ogre",
+			"enemy_ogre_cb",
+			"hitbox1",
+			"Arrow",
+			"PlayerHPbar",
+			"EnemyHPbar",
+			"Спрайт2"
+		],
+		"subfolders": []
+	},
+	"functionsName": "Функции",
+	"autosaveData": null,
+	"containers": [],
+	"families": {
+		"items": [],
+		"subfolders": []
+	},
+	"layouts": {
+		"items": [
+			"Gameplay",
+			"STARTING_MENU",
+			"Game over",
+			"Credits"
+		],
+		"subfolders": []
+	},
+	"eventSheets": {
+		"items": [
+			"Gameplay",
+			"STARTING_MENU",
+			"Game over",
+			"Credits"
+		],
+		"subfolders": []
+	},
+	"rootFileFolders": {
+		"script": {
+			"items": [
+				{
+					"name": "main.js",
+					"type": "application/javascript",
+					"sid": 642189576362442,
+					"script-info": {
+						"purpose": "main"
+					}
+				},
+				{
+					"name": "ogreSpawner.js",
+					"type": "application/javascript",
+					"sid": 961986726268970,
+					"script-info": {
+						"purpose": "imports-for-events"
+					}
+				},
+				{
+					"name": "config.js",
+					"type": "application/javascript",
+					"sid": 800000000000001,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "health.js",
+					"type": "application/javascript",
+					"sid": 800000000000002,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "ui.js",
+					"type": "application/javascript",
+					"sid": 800000000000003,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "enemyAI.js",
+					"type": "application/javascript",
+					"sid": 800000000000004,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "combat.js",
+					"type": "application/javascript",
+					"sid": 800000000000005,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "entityState.js",
+					"type": "application/javascript",
+					"sid": 800000000000010,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "timers.js",
+					"type": "application/javascript",
+					"sid": 800000000000011,
+					"script-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"sound": {
+			"items": [
+				{
+					"name": "longsword_hit_armor_01.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 539405084449333,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "longsword_hit_flesh_01.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 293991657359647,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"music": {
+			"items": [
+				{
+					"name": "страшно3.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 370381342182234,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"video": {
+			"items": [],
+			"subfolders": []
+		},
+		"font": {
+			"items": [],
+			"subfolders": []
+		},
+		"icon": {
+			"items": [
+				{
+					"name": "Иконка-16.png",
+					"type": "image/png",
+					"sid": 681348417130252,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "Иконка-32.png",
+					"type": "image/png",
+					"sid": 743238531301007,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "Иконка-64.png",
+					"type": "image/png",
+					"sid": 548923329449750,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "Иконка-128.png",
+					"type": "image/png",
+					"sid": 411363332430384,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "Иконка-256.png",
+					"type": "image/png",
+					"sid": 781868099448199,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "Иконка-512.png",
+					"type": "image/png",
+					"sid": 998332532855172,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "Иконка-загрузки.png",
+					"type": "image/png",
+					"sid": 643209311455848,
+					"icon-info": {
+						"purpose": "loading-logo"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"general": {
+			"items": [
+				{
+					"name": "Tilesheet.txt",
+					"type": "text/plain",
+					"sid": 143534455006318,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		}
+	},
+	"timelines": {
+		"items": [
+			"Шкала 1"
+		],
+		"subfolders": [
+			{
+				"items": [],
+				"subfolders": []
+			}
+		]
+	},
+	"flowcharts": {
+		"items": [
+			"Блок-схема 1"
+		],
+		"subfolders": []
+	},
+	"models3d": {
+		"items": [],
+		"subfolders": []
+	},
+	"properties": {
+		"description": "2D pixel-art game developed as an UrFU IRIT-RTF Project 2026 using Construct 3",
+		"version": "Pre-Alpha_1.0",
+		"autoIncrementVersion": false,
+		"author": "",
+		"authorEmail": "",
+		"authorWebsite": "",
+		"appId": "",
+		"saveLLMContextFile": true,
+		"pixelRounding": true,
+		"fov": 0.7853981633974483,
+		"useLoaderLayout": false,
+		"fullscreenMode": "off",
+		"fullscreenQuality": "low",
+		"viewportFit": "auto",
+		"backgroundColor": [
+			0,
+			0,
+			0,
+			0
+		],
+		"splashColor": [
+			1,
+			1,
+			1,
+			0
+		],
+		"useThemeColor": false,
+		"themeColor": [
+			1,
+			1,
+			1,
+			0
+		],
+		"orientations": "landscape",
+		"webgpu": "auto",
+		"multitexturing": "auto",
+		"gpuPreference": "high-performance",
+		"framerateMode": "vsync",
+		"fixedFramerate": 30,
+		"sampling": "nearest",
+		"downscaling": "medium",
+		"renderingMode": "auto",
+		"anisotropicFiltering": "auto",
+		"zNear": 10,
+		"zFar": 100000,
+		"maxSpriteSheetSize": 2048,
+		"loaderStyle": "splash",
+		"preloadSounds": false,
+		"uidAllocationMode": "increment",
+		"zAxisScale": "regular",
+		"cordovaiOSScheme": "app",
+		"cordovaAndroidScheme": "https",
+		"exportFileStructure": "folders",
+		"scriptsType": "module"
+	},
+	"viewportWidth": 1280,
+	"viewportHeight": 1024,
+	"firstLayout": null
+}

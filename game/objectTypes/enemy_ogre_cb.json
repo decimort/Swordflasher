@@ -1,0 +1,109 @@
+{
+	"name": "enemy_ogre_cb",
+	"plugin-id": "Sprite",
+	"sid": 292894569482609,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "SpriteUid",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 217697191974907
+		},
+		{
+			"name": "State",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 727185829428912
+		},
+		{
+			"name": "PathCooldown",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 664324208187142
+		},
+		{
+			"name": "PrevX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 178377485480345
+		},
+		{
+			"name": "HBUid",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 436077983067051
+		},
+		{
+			"name": "HP",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 335483927946706
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Pathfinding",
+			"name": "Pathfinding",
+			"sid": 235954412260881
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 150,
+						"height": 150,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1387261,
+						"collisionPoly": {
+							"points": [
+								0.18,
+								0.21600000000000003,
+								0.4859999999999999,
+								0.13200000000000003,
+								0.7959999999999998,
+								0.21400000000000002,
+								0.982,
+								0.5,
+								0.8459999999999999,
+								0.7479999999999998,
+								0.513,
+								0.8919999999999999,
+								0.18000000000000005,
+								0.7879999999999998,
+								0.005999999999999979,
+								0.5179999999999999
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 458736845440232,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

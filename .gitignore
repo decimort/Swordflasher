@@ -1,0 +1,5 @@
+# Construct editor-local state
+game/*.uistate.json
+# Generated playable source archives
+build/
+/Supernova_*.c3p

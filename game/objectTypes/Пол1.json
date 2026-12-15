@@ -1,0 +1,31 @@
+{
+	"name": "Пол1",
+	"plugin-id": "TiledBg",
+	"sid": 585522278174124,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "Zidx",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 102468401462521
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"image": {
+		"width": 64,
+		"height": 64,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 9026503,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

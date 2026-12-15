@@ -1,0 +1,29 @@
+{
+	"name": "wall_upper",
+	"plugin-id": "TiledBg",
+	"sid": 159268636815770,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "solid",
+			"name": "Твёрдый",
+			"sid": 687288334333942
+		}
+	],
+	"effectTypes": [],
+	"image": {
+		"width": 128,
+		"height": 128,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 4654546,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

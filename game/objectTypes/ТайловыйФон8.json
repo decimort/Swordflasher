@@ -1,0 +1,29 @@
+{
+	"name": "ТайловыйФон8",
+	"plugin-id": "TiledBg",
+	"sid": 206490717439182,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "solid",
+			"name": "Твёрдый",
+			"sid": 118935940141635
+		}
+	],
+	"effectTypes": [],
+	"image": {
+		"width": 128,
+		"height": 128,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 7315306,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

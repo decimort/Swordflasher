@@ -1,0 +1,60 @@
+{
+	"name": "hitbox1",
+	"plugin-id": "Sprite",
+	"sid": 315021412322733,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 160,
+						"height": 160,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2001989,
+						"collisionPoly": {
+							"points": [
+								0.2879999999999999,
+								0.20600000000000004,
+								0.47199999999999975,
+								0.046,
+								0.6639999999999997,
+								0.17800000000000005,
+								0.7359999999999998,
+								0.48599999999999954,
+								0.647,
+								0.8229999999999998,
+								0.45800000000000024,
+								0.944,
+								0.2815000000000001,
+								0.7665,
+								0.22299999999999998,
+								0.5289999999999999
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 183158428810747,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"name": "Клавиатура",
+	"plugin-id": "Keyboard",
+	"sid": 406284268407242,
+	"singleglobal-inst": {
+		"type": "Клавиатура",
+		"properties": {},
+		"uid": 123,
+		"sid": 525257340363305,
+		"tags": ""
+	}
+}

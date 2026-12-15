@@ -1,0 +1,60 @@
+{
+	"name": "PlayerHPbar",
+	"plugin-id": "Sprite",
+	"sid": 321191956943231,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 120,
+						"height": 18,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7150220,
+						"collisionPoly": {
+							"points": [
+								0.06315789473684211,
+								0,
+								0.9263157894736842,
+								0,
+								1,
+								0.4666666666666667,
+								1,
+								0.6,
+								0.9368421052631579,
+								1,
+								0.07368421052631578,
+								1,
+								0,
+								0.5333333333333333,
+								0,
+								0.4
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 763312570495308,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1,0 +1,693 @@
+{
+	"name": "Gameplay",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Player",
+					"sid": 191548421144093,
+					"parameters": {
+						"instance-variable": "State",
+						"comparison": 1,
+						"value": "\"dead\""
+					}
+				}
+			],
+			"actions": [],
+			"sid": 856817785861147,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 795932401540343
+						}
+					],
+					"actions": [
+						{
+							"id": "move-to-bottom",
+							"objectClass": "floor1",
+							"sid": 941969909901590
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "glowing",
+							"sid": 644856451897877,
+							"behaviorType": "Твинанимация",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "100",
+								"time": "3",
+								"ease": "easeinsine",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Аудио",
+							"sid": 601049758257421,
+							"parameters": {
+								"audio-file": {
+									"path": "страшно3"
+								},
+								"loop": "looping",
+								"volume": "-21",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "Player",
+							"sid": 530588638020572,
+							"parameters": {
+								"x": "collisionbox.X ",
+								"y": "collisionbox.Y - 60"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "glowing",
+							"sid": 200671530898933,
+							"parameters": {
+								"x": "collisionbox.X",
+								"y": "collisionbox.Y-50"
+							}
+						},
+						{
+							"id": "pin-to-object-properties",
+							"objectClass": "Player",
+							"sid": 902248484778650,
+							"behaviorType": "Прикрепить",
+							"parameters": {
+								"pin-to": "collisionbox",
+								"x": true,
+								"y": true,
+								"angle": true,
+								"width-type": "no",
+								"height-type": "no",
+								"z": false
+							}
+						},
+						{
+							"id": "move-to-bottom",
+							"objectClass": "wall_upper",
+							"sid": 171672136664148
+						},
+						{
+							"id": "move-to-bottom",
+							"objectClass": "ТайловыйФон4",
+							"sid": 666279307195568
+						},
+						{
+							"id": "move-to-bottom",
+							"objectClass": "floor1",
+							"sid": 468784705955342
+						},
+						{
+							"id": "pin-to-object-properties",
+							"objectClass": "glowing",
+							"sid": 654883676268437,
+							"behaviorType": "Прикрепить",
+							"parameters": {
+								"pin-to": "Player",
+								"x": true,
+								"y": true,
+								"angle": true,
+								"width-type": "no",
+								"height-type": "no",
+								"z": false
+							}
+						},
+						{
+							"type": "script",
+							"language": "javascript",
+							"script": [
+								"globalThis.ogre_spawn(runtime, \"world\");"
+							]
+						},
+						{
+							"id": "move-to-top",
+							"objectClass": "wall_low",
+							"sid": 699340074914036
+						}
+					],
+					"sid": 979608121841022
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Клавиатура",
+							"sid": 187978250918093,
+							"parameters": {
+								"key": 32
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "Player",
+							"sid": 831363013092316,
+							"parameters": {
+								"animation": "\"Анимация 3\""
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-speed",
+							"objectClass": "collisionbox",
+							"sid": 315166488756231,
+							"behaviorType": "8Направлений",
+							"parameters": {
+								"speed": "0"
+							}
+						},
+						{
+							"type": "script",
+							"language": "javascript",
+							"script": [
+								"const player = runtime.objects.Player.getFirstInstance();",
+								"if (player && !player._isDead && player.instVars.State !== \"dead\") player.setAnimation(\"Анимация 4\", \"beginning\");"
+							]
+						},
+						{
+							"id": "set-deceleration",
+							"objectClass": "collisionbox",
+							"sid": 248773164292418,
+							"behaviorType": "8Направлений",
+							"parameters": {
+								"deceleration": "0"
+							}
+						},
+						{
+							"id": "set-vector-x",
+							"objectClass": "collisionbox",
+							"sid": 738263999580580,
+							"behaviorType": "8Направлений",
+							"parameters": {
+								"vector-x": "cos(collisionbox.last_move_angle)*600"
+							}
+						},
+						{
+							"id": "set-vector-y",
+							"objectClass": "collisionbox",
+							"sid": 951836212087182,
+							"behaviorType": "8Направлений",
+							"parameters": {
+								"vector-y": "sin(collisionbox.last_move_angle)*600"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 231782156892363,
+							"parameters": {
+								"seconds": "1",
+								"use-timescale": true
+							}
+						},
+						{
+							"type": "script",
+							"language": "javascript",
+							"script": [
+								"const player = runtime.objects.Player.getFirstInstance();",
+								"if (player && !player._isDead && player.instVars.State !== \"dead\") player.setAnimation(\"Анимация 1\", \"beginning\");"
+							]
+						},
+						{
+							"id": "set-deceleration",
+							"objectClass": "collisionbox",
+							"sid": 156823378630434,
+							"behaviorType": "8Направлений",
+							"parameters": {
+								"deceleration": "999999999999999999"
+							}
+						}
+					],
+					"sid": 326567029617779
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "key-is-down",
+							"objectClass": "Клавиатура",
+							"sid": 582376186552800,
+							"parameters": {
+								"key": 68
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "Player",
+							"sid": 549105140874318,
+							"parameters": {
+								"animation": "\"Анимация 3\""
+							},
+							"isInverted": true
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "Player",
+							"sid": 620129071376556,
+							"parameters": {
+								"animation": "\"Анимация 4\""
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "simulate-control",
+							"objectClass": "collisionbox",
+							"sid": 584948881837643,
+							"behaviorType": "8Направлений",
+							"parameters": {
+								"control": "right"
+							}
+						},
+						{
+							"type": "script",
+							"language": "javascript",
+							"script": [
+								"const player = runtime.objects.Player.getFirstInstance();",
+								"if (player && !player._isDead && player.instVars.State !== \"dead\") player.setAnimation(\"Анимация 2\", \"beginning\");"
+							]
+						},
+						{
+							"id": "set-mirrored",
+							"objectClass": "Player",
+							"sid": 669012683334656,
+							"parameters": {
+								"state": "not-mirrored"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "collisionbox",
+							"sid": 621610841103079,
+							"parameters": {
+								"instance-variable": "last_move_angle",
+								"value": "collisionbox.8Направлений.MovingAngle"
+							}
+						}
+					],
+					"sid": 490265834951229
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "key-is-down",
+							"objectClass": "Клавиатура",
+							"sid": 335084658289342,
+							"parameters": {
+								"key": 65
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "Player",
+							"sid": 516304683190885,
+							"parameters": {
+								"animation": "\"Анимация 3\""
+							},
+							"isInverted": true
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "Player",
+							"sid": 685705230194285,
+							"parameters": {
+								"animation": "\"Анимация 4\""
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "simulate-control",
+							"objectClass": "collisionbox",
+							"sid": 646875792491240,
+							"behaviorType": "8Направлений",
+							"parameters": {
+								"control": "left"
+							}
+						},
+						{
+							"type": "script",
+							"language": "javascript",
+							"script": [
+								"const player = runtime.objects.Player.getFirstInstance();",
+								"if (player && !player._isDead && player.instVars.State !== \"dead\") player.setAnimation(\"Анимация 2\", \"beginning\");"
+							]
+						},
+						{
+							"id": "set-mirrored",
+							"objectClass": "Player",
+							"sid": 522918895044454,
+							"parameters": {
+								"state": "mirrored"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "collisionbox",
+							"sid": 343756518565769,
+							"parameters": {
+								"instance-variable": "last_move_angle",
+								"value": "collisionbox.8Направлений.MovingAngle"
+							}
+						}
+					],
+					"sid": 983300913848332
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "key-is-down",
+							"objectClass": "Клавиатура",
+							"sid": 497762154650633,
+							"parameters": {
+								"key": 87
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "Player",
+							"sid": 336839407959652,
+							"parameters": {
+								"animation": "\"Анимация 3\""
+							},
+							"isInverted": true
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "Player",
+							"sid": 203824163215168,
+							"parameters": {
+								"animation": "\"Анимация 4\""
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "simulate-control",
+							"objectClass": "collisionbox",
+							"sid": 273617640720348,
+							"behaviorType": "8Направлений",
+							"parameters": {
+								"control": "up"
+							}
+						},
+						{
+							"type": "script",
+							"language": "javascript",
+							"script": [
+								"const player = runtime.objects.Player.getFirstInstance();",
+								"if (player && !player._isDead && player.instVars.State !== \"dead\") player.setAnimation(\"Анимация 2\", \"beginning\");"
+							]
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "collisionbox",
+							"sid": 167293535129296,
+							"parameters": {
+								"instance-variable": "last_move_angle",
+								"value": "collisionbox.8Направлений.MovingAngle"
+							}
+						}
+					],
+					"sid": 818911907189338
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "key-is-down",
+							"objectClass": "Клавиатура",
+							"sid": 165198325455544,
+							"parameters": {
+								"key": 83
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "Player",
+							"sid": 228135022191599,
+							"parameters": {
+								"animation": "\"Анимация 3\""
+							},
+							"isInverted": true
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "Player",
+							"sid": 475784703232484,
+							"parameters": {
+								"animation": "\"Анимация 4\""
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "simulate-control",
+							"objectClass": "collisionbox",
+							"sid": 198542149331913,
+							"behaviorType": "8Направлений",
+							"parameters": {
+								"control": "down"
+							}
+						},
+						{
+							"type": "script",
+							"language": "javascript",
+							"script": [
+								"const player = runtime.objects.Player.getFirstInstance();",
+								"if (player && !player._isDead && player.instVars.State !== \"dead\") player.setAnimation(\"Анимация 2\", \"beginning\");"
+							]
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "collisionbox",
+							"sid": 800842461591066,
+							"parameters": {
+								"instance-variable": "last_move_angle",
+								"value": "collisionbox.8Направлений.MovingAngle"
+							}
+						}
+					],
+					"sid": 210186550670143
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-click",
+							"objectClass": "Mouse",
+							"sid": 171131530751808,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked"
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "Player",
+							"sid": 480560859976527,
+							"parameters": {
+								"animation": "\"Анимация 3\""
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"type": "script",
+							"language": "javascript",
+							"script": [
+								"const player = runtime.objects.Player.getFirstInstance();",
+								"if (player && !player._isDead && player.instVars.State !== \"dead\") player.setAnimation(\"Анимация 3\", \"beginning\");"
+							]
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 101524175678676,
+							"parameters": {
+								"seconds": "0.2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "glowing",
+							"sid": 488691221553685,
+							"behaviorType": "Твинанимация",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "4",
+								"end-y": "4",
+								"time": "0.2",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"type": "script",
+							"language": "javascript",
+							"script": [
+								"const player = runtime.objects.Player.getFirstInstance();",
+								"if (player) {",
+								"    tryAttack(runtime, player);",
+								"}"
+							]
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 629163060936501,
+							"parameters": {
+								"seconds": "0.2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "glowing",
+							"sid": 983872951185958,
+							"behaviorType": "Твинанимация",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "1.5",
+								"end-y": "1.5",
+								"time": "0.4",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 462883450910320,
+							"parameters": {
+								"seconds": "0.2",
+								"use-timescale": true
+							}
+						},
+						{
+							"type": "script",
+							"language": "javascript",
+							"script": [
+								"const player = runtime.objects.Player.getFirstInstance();",
+								"if (player && !player._isDead && player.instVars.State !== \"dead\") player.setAnimation(\"Анимация 1\", \"beginning\");"
+							]
+						}
+					],
+					"sid": 637539000415603
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 420999986286268,
+							"parameters": {
+								"interval-seconds": "0.1"
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "Player",
+							"sid": 302645184317640,
+							"parameters": {
+								"animation": "\"Анимация 3\""
+							},
+							"isInverted": true
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "Player",
+							"sid": 599375485823534,
+							"parameters": {
+								"animation": "\"Анимация 4\""
+							},
+							"isInverted": true
+						},
+						{
+							"id": "key-is-down",
+							"objectClass": "Клавиатура",
+							"sid": 790065526190528,
+							"parameters": {
+								"key": 68
+							},
+							"isInverted": true
+						},
+						{
+							"id": "key-is-down",
+							"objectClass": "Клавиатура",
+							"sid": 829997255558609,
+							"parameters": {
+								"key": 87
+							},
+							"isInverted": true
+						},
+						{
+							"id": "key-is-down",
+							"objectClass": "Клавиатура",
+							"sid": 405443312090108,
+							"parameters": {
+								"key": 83
+							},
+							"isInverted": true
+						},
+						{
+							"id": "key-is-down",
+							"objectClass": "Клавиатура",
+							"sid": 901180233363309,
+							"parameters": {
+								"key": 65
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"type": "script",
+							"language": "javascript",
+							"script": [
+								"const player = runtime.objects.Player.getFirstInstance();",
+								"if (player && !player._isDead && player.instVars.State !== \"dead\") player.setAnimation(\"Анимация 1\", \"beginning\");"
+							]
+						}
+					],
+					"sid": 583505339495155
+				}
+			]
+		}
+	],
+	"sid": 639114943157518
+}
