@@ -255,12 +255,29 @@ console.log('Completed ' + passed + ' regression scenarios plus JSON geometry ch
 test('title click, credits, escape and play', () => {
   const events = {}, routes = [];
   const runtime = {layout:{name:'STARTING_MENU'}, addEventListener:(k,v)=>events[k]=v,
-    objects:Object.fromEntries(['PlayButton','CreditsButton','BackButton'].map((key,i)=>[key,{getFirstInstance:()=>({x:640,y:[570,708,770][i],width:440,height:106})}])),
-    mouse:{getMouseX:()=>640,getMouseY:()=>708},goToLayout:n=>routes.push(n)};
+    objects:Object.fromEntries(['PlayButton','CreditsButton','BackButton','ControlsButton'].map((key,i)=>[key,{getFirstInstance:()=>({x:640,y:[545,663,770,781][i],width:440,height:106})}])),
+    mouse:{getMouseX:()=>640,getMouseY:()=>663},goToLayout:n=>routes.push(n)};
   modules.get('menu.js').namespace.installMenu(runtime);
   events.afteranylayoutstart();
   events.mousedown({button:0});
   runtime.layout.name='Credits'; events.afteranylayoutstart(); events.keydown({code:'Escape'});
   runtime.layout.name='STARTING_MENU'; events.afteranylayoutstart(); events.keydown({code:'Enter'});
   assert.deepEqual(routes,['Credits','STARTING_MENU','Gameplay']);
+});
+
+test('controls screen opens via Up, Escape returns, and right click attacks', () => {
+  const events = {}, routes = [];
+  const runtime = {layout:{name:'STARTING_MENU'}, objects:{PlayButton:{getFirstInstance:()=>null},CreditsButton:{getFirstInstance:()=>null},ControlsButton:{getFirstInstance:()=>null},BackButton:{getFirstInstance:()=>null}},
+    addEventListener:(k,v)=>events[k]=v, goToLayout:n=>routes.push(n)};
+  modules.get('menu.js').namespace.installMenu(runtime);
+  events.afteranylayoutstart();
+  events.keydown({code:'ArrowUp'});
+  events.keydown({code:'Enter'});
+  runtime.layout.name='Controls';
+  events.afteranylayoutstart();
+  events.keydown({code:'Escape'});
+  assert.deepEqual(routes,['Controls','STARTING_MENU']);
+  const attack = sheet.events.find(e=>e.conditions.some(c=>c.id==='on-click'));
+  assert.equal(attack.conditions[0].parameters['mouse-button'],'right');
+  assert.match(JSON.stringify(attack.actions), /attack/);
 });

@@ -59,7 +59,7 @@
 					"locked": false,
 					"world": {
 						"x": 640,
-						"y": 570,
+						"y": 545,
 						"width": 440,
 						"height": 106,
 						"originX": 0.5,
@@ -93,7 +93,41 @@
 					"locked": false,
 					"world": {
 						"x": 640,
-						"y": 708,
+						"y": 663,
+						"width": 440,
+						"height": 106,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ControlsButton",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 206,
+					"sid": 820000000000003,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 640,
+						"y": 781,
 						"width": 440,
 						"height": 106,
 						"originX": 0.5,

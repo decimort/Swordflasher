@@ -147,7 +147,9 @@
 			"PlayButton",
 			"CreditsButton",
 			"CreditsPanel",
-			"BackButton"
+			"BackButton",
+			"ControlsPanel",
+			"ControlsButton"
 		],
 		"subfolders": []
 	},
@@ -163,7 +165,8 @@
 			"STARTING_MENU",
 			"Gameplay",
 			"Game over",
-			"Credits"
+			"Credits",
+			"Controls"
 		],
 		"subfolders": []
 	},
@@ -172,7 +175,8 @@
 			"Gameplay",
 			"STARTING_MENU",
 			"Game over",
-			"Credits"
+			"Credits",
+			"Controls"
 		],
 		"subfolders": []
 	},

@@ -116,7 +116,7 @@
 					"objectClass": "Mouse",
 					"sid": 171131530751808,
 					"parameters": {
-						"mouse-button": "left",
+						"mouse-button": "right",
 						"click-type": "clicked"
 					}
 				}

@@ -1,5 +1,6 @@
 const screens = {
-  STARTING_MENU: [["PlayButton", "Gameplay"], ["CreditsButton", "Credits"]],
+  STARTING_MENU: [["PlayButton", "Gameplay"], ["CreditsButton", "Credits"], ["ControlsButton", "Controls"]],
+  Controls: [["BackButton", "STARTING_MENU"]],
   Credits: [["BackButton", "STARTING_MENU"]]
 };
 
@@ -47,10 +48,11 @@ export function installMenu(runtime) {
   runtime.addEventListener("keydown", event => {
     const list = buttons();
     if (!list || event.repeat) return;
-    if (event.code === "Escape" && runtime.layout.name === "Credits") activate(0);
+    if (event.code === "Escape" && list.length === 1) activate(0);
     if (event.code === "Enter" || event.code === "Space") activate(selected);
     if (["ArrowUp","ArrowDown","KeyW","KeyS"].includes(event.code)) {
-      selected = (selected + 1) % list.length;
+      const step = ["ArrowUp", "KeyW"].includes(event.code) ? -1 : 1;
+      selected = (selected + step + list.length) % list.length;
       draw();
     }
   });
