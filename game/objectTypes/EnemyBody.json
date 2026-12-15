@@ -1,10 +1,17 @@
 {
-	"name": "enemy_ogre_cb",
+	"name": "EnemyBody",
 	"plugin-id": "Sprite",
 	"sid": 292894569482609,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [
+		{
+			"name": "SpriteType",
+			"type": "string",
+			"desc": "Имя объекта Sprite, например enemy_ogre или enemy_slime",
+			"show": true,
+			"sid": 800000000000275
+		},
 		{
 			"name": "SpriteUid",
 			"type": "number",

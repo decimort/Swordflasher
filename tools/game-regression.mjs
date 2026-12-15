@@ -59,11 +59,13 @@ function runtimeFixture() {
   function create(type, x = 100, y = 100) {
     const vars = type === 'Player' ? { HP: 100, State: 'idle' }
       : type === 'collisionbox' ? { State: 'idle', last_move_angle: 0 }
-      : type.endsWith('_cb') ? { HP: 100, State: 'idle', SpriteUid: 0, HBUid: 0, PathCooldown: 0, PrevX: 0 } : {};
+      : (type === 'EnemyBody' || type.endsWith('_cb')) ? { SpriteType: 'enemy_ogre', HP: 100, State: 'idle', SpriteUid: 0, HBUid: 0, PathCooldown: 0, PrevX: 0 } : {};
     const object = {
       uid: nextUid++, type, x, y, width: 120, height: 18, imageWidth: 120, imageHeight: 18,
       opacity: 1, isVisible: true, isCollisionEnabled: true, behaviors: {}, animations: [], mesh: {},
       instVars: new Proxy(vars, { set(target, key, value) { assert.ok(key in target, 'Undeclared instVar: ' + String(key)); target[key] = value; return true; } }),
+      animationName: "Default",
+      getAnimation(name) { return type === "enemy_blob" ? null : { name }; },
       setAnimation(name) {
         this.animationName = name; this.animations.push(name);
         const sizes = { 'Анимация 1': [23, 40], 'Анимация 2': [30, 39], 'Анимация 3': [40, 39], 'Анимация 4': [120, 80], death: [120, 80] };
@@ -77,17 +79,17 @@ function runtimeFixture() {
       destroy() { instances.delete(this.uid); types.get(type).splice(types.get(type).indexOf(this), 1); }
     };
     if (type === 'collisionbox') object.behaviors = { '8Направлений': makeMover(), 'НастраиваемоеДвижение': { isEnabled: false }, camera: { isEnabled: true } };
-    if (type.endsWith('_cb')) object.behaviors.Solid = { isEnabled: false };
-    if (type.endsWith('_cb')) object.behaviors.Pathfinding = { isEnabled: true, stop() {}, findPath: async () => true, startMoving() {} };
+    if ((type === 'EnemyBody' || type.endsWith('_cb'))) object.behaviors.Solid = { isEnabled: false };
+    if ((type === 'EnemyBody' || type.endsWith('_cb'))) object.behaviors.Pathfinding = { isEnabled: true, stop() {}, findPath: async () => true, startMoving() {} };
     if (!types.has(type)) types.set(type, []);
     types.get(type).push(object); instances.set(object.uid, object);
     return object;
   }
-  for (const name of ['Player', 'collisionbox', 'glowing', 'enemy_ogre_cb', 'enemy_ogre', 'hitbox1', 'PlayerHPbar', 'EnemyHPbar', 'HealthFill', 'Arrow', 'test_cb', 'test_sprite']) {
+  for (const name of ['Player', 'collisionbox', 'glowing', 'EnemyBody', 'enemy_ogre', 'hitbox1', 'PlayerHPbar', 'EnemyHPbar', 'HealthFill', 'Arrow', 'test_cb', 'test_sprite', 'enemy_blob', 'enemy_slime']) {
     types.set(name, []);
-    runtime.objects[name] = { getAllInstances: () => [...types.get(name)], getFirstInstance: () => types.get(name)[0] ?? null, createInstance: (layer, x, y) => create(name, x, y) };
+    runtime.objects[name] = { getAnimation: key => ({ name: key }), getAllInstances: () => [...types.get(name)], getFirstInstance: () => types.get(name)[0] ?? null, createInstance: (layer, x, y) => create(name, x, y) };
   }
-  const player = create('Player'), body = create('collisionbox'), enemy = create('enemy_ogre_cb', 1000, 1000);
+  const player = create('Player'), body = create('collisionbox'), enemy = create('EnemyBody', 1000, 1000);
   create('glowing');
   startup(runtime);
   context.initializeGameplay(runtime);
@@ -131,7 +133,7 @@ test('late roll input is buffered; early input expires instead of firing later',
 
 test('player is above every enemy after new enemies and HP bars are spawned', () => {
   const { runtime, player, create } = runtimeFixture();
-  create('enemy_ogre_cb', 1100, 1100); context.ogre_spawn(runtime);
+  create('EnemyBody', 1100, 1100); context.spawnEnemies(runtime);
   runtime.advance();
   for (const sprite of runtime.objects.enemy_ogre.getAllInstances()) assert.ok(player.z > (sprite.z ?? 0));
 });
@@ -180,7 +182,7 @@ test('melee damage automatically includes an additional registered enemy type', 
   const { runtime, player, create } = runtimeFixture();
   registry.ENEMY_TYPES.push({ ...registry.ENEMY_TYPES[0], id: 'test', colliderType: 'test_cb', spriteType: 'test_sprite' });
   try {
-    const other = create('test_cb'); context.ogre_spawn(runtime);
+    const other = create('test_cb'); context.spawnEnemies(runtime);
     assert.ok(other.instVars.SpriteUid); assert.ok(other.instVars.HBUid);
     assert.equal(combat.tryAttack(runtime, player), true);
     assert.equal(combat.tryAttack(runtime, player), false);
@@ -245,7 +247,7 @@ test('three hits leave a visible quarter bar and normal sprite tint', () => {
 const sheet = JSON.parse(await fs.readFile(path.join(root, 'game/eventSheets/Gameplay.json'), 'utf8'));
 assert.equal(sheet.events.length, 3);
 assert.ok(!JSON.stringify(sheet).includes('"id":"wait"'));
-for (const name of ['collisionbox', 'enemy_ogre_cb', 'hitbox1']) {
+for (const name of ['collisionbox', 'EnemyBody', 'hitbox1']) {
   const object = JSON.parse(await fs.readFile(path.join(root, 'game/objectTypes', name + '.json'), 'utf8'));
   assert.equal(object.animations.items[0].frames[0].collisionPoly.points.length, 16);
   assert.equal(object.animations.items[0].frames[0].originY, 0.5);
@@ -312,5 +314,83 @@ test('timers ignore destroyed instances and leave nested actions for the next ti
   runtime.advance();
   assert.deepEqual(calls, ['first', 'next']);
 });
+
+test('a new sprite on EnemyBody joins combat without a registry entry', () => {
+  const { runtime, enemy, player, create } = runtimeFixture();
+  const other = create('EnemyBody', player.x + 70, player.y);
+  other.instVars.SpriteType = 'enemy_slime';
+  runtime.advance();
+  const sprite = runtime.getInstanceByUid(other.instVars.SpriteUid);
+  assert.equal(sprite.type, 'enemy_slime');
+  assert.equal(other.instVars.State, 'attack');
+  assert.equal(sprite.animationName, 'Attack');
+  assert.equal(other.behaviors.Solid.isEnabled, true);
+  assert.notEqual(other.instVars.HBUid, enemy.instVars.HBUid);
+  assert.equal(runtime.getInstanceByUid(enemy.instVars.SpriteUid).type, 'enemy_ogre');
+  runtime.advance(0.85);
+  assert.equal(player.instVars.HP, 85);
+  health.damageEnemy(runtime, other, 25);
+  context.spawnEnemies(runtime);
+  assert.equal(other.instVars.HP, 75);
+  assert.equal(runtime.objects.enemy_slime.getAllInstances().length, 1);
+  assert.equal(runtime.objects.hitbox1.getAllInstances().length, 2);
+  health.damageEnemy(runtime, other, 75);
+  assert.equal(sprite.animationName, 'death');
+  runtime.advance(2.1);
+  assert.equal(runtime.getInstanceByUid(sprite.uid), null);
+  assert.equal(runtime.objects.EnemyBody.getAllInstances().length, 1);
+});
+
+test('single-animation sprites use their original pose even on death', () => {
+  const { runtime, create } = runtimeFixture();
+  const blob = create('EnemyBody');
+  blob.instVars.SpriteType = 'enemy_blob';
+  runtime.advance();
+  const sprite = runtime.getInstanceByUid(blob.instVars.SpriteUid);
+  assert.equal(blob.instVars.State, 'attack');
+  assert.equal(sprite.animationName, 'Default');
+  health.damageEnemy(runtime, blob, 100);
+  assert.equal(sprite.animationName, 'Default');
+});
+
+test('a typo cannot leave an invisible obstacle and can be corrected', () => {
+  const { runtime, create } = runtimeFixture();
+  const bad = create('EnemyBody');
+  bad.instVars.SpriteType = 'enemy_missing';
+  runtime.advance();
+  assert.equal(bad.behaviors.Solid.isEnabled, false);
+  assert.equal(bad.isCollisionEnabled, false);
+  assert.equal(bad.instVars.SpriteUid, 0);
+  bad.instVars.SpriteType = 'enemy_slime';
+  runtime.advance();
+  assert.equal(bad.isCollisionEnabled, true);
+  assert.equal(runtime.getInstanceByUid(bad.instVars.SpriteUid).type, 'enemy_slime');
+});
+
+test('two presets share EnemyBody without duplicating spawns or overwriting stats', () => {
+  registry.ENEMY_TYPES.push({spriteType:'enemy_slime', maxHP:40, animations:{attack:'Jump'}});
+  try {
+    const { runtime, create, enemy } = runtimeFixture();
+    const slime = create('EnemyBody');
+    slime.instVars.SpriteType = 'enemy_slime';
+    runtime.advance();
+    assert.equal(enemy.instVars.HP, 100);
+    assert.equal(slime.instVars.HP, 40);
+    assert.equal(runtime.getInstanceByUid(slime.instVars.SpriteUid).animationName, 'Jump');
+    assert.equal(runtime.objects.hitbox1.getAllInstances().length, 2);
+  } finally { registry.ENEMY_TYPES.pop(); }
+});
+
+const readProject = async file => JSON.parse(await fs.readFile(path.join(root, 'game', file), 'utf8'));
+const layout = await readProject('layouts/Gameplay.json');
+const bodyType = await readProject('objectTypes/EnemyBody.json');
+assert.ok(bodyType.instanceVariables.some(v => v.name === 'SpriteType' && v.type === 'string'));
+const placed = layout.layers.flatMap(layer => layer.instances).filter(i => i.type === 'EnemyBody');
+assert.ok(placed.length);
+for (const instance of placed) {
+  const sprite = await readProject('objectTypes/' + instance.instanceVariables.SpriteType + '.json');
+  assert.equal(sprite['plugin-id'], 'Sprite');
+  assert.ok(instance.behaviors.Pathfinding && instance.behaviors.Solid);
+}
 
 console.log('Completed ' + passed + ' regression scenarios plus JSON geometry checks. Construct Preview is still required.');

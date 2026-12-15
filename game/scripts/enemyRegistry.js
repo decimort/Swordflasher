@@ -1,23 +1,45 @@
 import { getEntityState } from "./entityState.js";
 
-// Add a descriptor to reuse spawning, health, melee hits, UI and cleanup.
-// Supply updateAI for a different behavior; the default is melee chase.
-export const ENEMY_TYPES = [{
-  id: "ogre", colliderType: "enemy_ogre_cb", spriteType: "enemy_ogre", hitboxType: "hitbox1",
+export const MELEE = {
+  colliderType: "EnemyBody", hitboxType: "hitbox1",
   maxHP: 100, spriteScale: 3, facesLeft: true, colliderWidth: 72, colliderHeight: 36,
   hurtboxWidth: 100, hurtboxHeight: 130, hurtboxOffsetY: -62, barOffsetY: -175,
   damage: 15, attackDuration: 1.4, hitFraction: 0.6, attackRange: 96,
   runSpeed: 260, pathInterval: 0.25,
-  animations: { idle: "Idle", walk: "Massacre", attack: "Attack", dead: "death" }
+  animations: { idle: "Idle", walk: "Walk", attack: "Attack", dead: "death" }
+};
+
+// Optional per-sprite overrides. Multiple sprites can share one collider type.
+export const ENEMY_TYPES = [{
+  id: "ogre", spriteType: "enemy_ogre",
+  animations: { walk: "Massacre" }
 }];
 
-export function* enemies(runtime) {
-  for (const definition of ENEMY_TYPES) {
-    const type = runtime.objects[definition.colliderType];
+export function* enemyBodies(runtime) {
+  const types = new Set([MELEE.colliderType]);
+  for (const entry of ENEMY_TYPES) if (entry.colliderType) types.add(entry.colliderType);
+  for (const name of types) {
+    const type = runtime.objects[name];
     if (!type) continue;
-    for (const entity of type.getAllInstances()) {
-      getEntityState(entity).definition = definition;
-      yield { entity, definition };
-    }
+    for (const entity of type.getAllInstances()) yield { entity, name };
+  }
+}
+
+export function resolveEnemy(entity, name) {
+  const shared = name === MELEE.colliderType;
+  const selected = entity.instVars.SpriteType?.trim() || "enemy_ogre";
+  const entry = ENEMY_TYPES.find(d => shared
+    ? (d.colliderType ?? MELEE.colliderType) === name && d.spriteType === selected
+    : d.colliderType === name);
+  const spriteType = shared ? selected : entry.spriteType;
+  if (!entry && !spriteType.startsWith("enemy_")) return null;
+  return { ...MELEE, id: spriteType, ...entry, spriteType,
+    animations: { ...MELEE.animations, ...entry?.animations } };
+}
+
+export function* enemies(runtime) {
+  for (const { entity } of enemyBodies(runtime)) {
+    const { definition } = getEntityState(entity);
+    if (definition) yield { entity, definition };
   }
 }

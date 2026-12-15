@@ -5,7 +5,7 @@ import { updateTimers, clearTimers } from "./timers.js";
 import { updateEntityBar, hideEntityBar, destroyEntityBar } from "./ui.js";
 import { updateEnemy } from "./enemyAI.js";
 import { enemies } from "./enemyRegistry.js";
-import { spawnEnemies } from "./ogreSpawner.js";
+import { spawnEnemies } from "./enemySpawner.js";
 import { initializePlayer, updatePlayer, syncPlayerVisual, requestAction } from "./player.js";
 import { updatePlayerDeath } from "./lifecycle.js";
 
@@ -24,6 +24,7 @@ runOnStartup(runtime => {
     const player = runtime.objects.Player.getFirstInstance();
     if (!player) return;
     syncPlayerVisual(runtime);
+    spawnEnemies(runtime);
     updateTimers(runtime);
     const dead = updatePlayerDeath(runtime, player);
     if (!dead) updateEntityBar(runtime, player, "PlayerHPbar", 0, -145);

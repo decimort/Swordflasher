@@ -136,7 +136,7 @@
 			"collisionbox",
 			"wall_low",
 			"enemy_ogre",
-			"enemy_ogre_cb",
+			"EnemyBody",
 			"hitbox1",
 			"Arrow",
 			"PlayerHPbar",
@@ -192,7 +192,7 @@
 					}
 				},
 				{
-					"name": "ogreSpawner.js",
+					"name": "enemySpawner.js",
 					"type": "application/javascript",
 					"sid": 961986726268970,
 					"script-info": {

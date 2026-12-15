@@ -25,6 +25,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\Build-Project.ps1
 
 ## Разработка
 
+Чтобы поставить врага, скопируйте `EnemyBody` на слой `world` и задайте имя спрайта в `SpriteType`. [Пример добавления нового вида](docs/ENEMIES.md).
+
 Исходники находятся в [game/](game/), игровая логика — в [game/scripts/](game/scripts/). При сборке предыдущий архив заменяется. Сохраняйте изменения в исходниках.
 
-[Архитектура и тесты](docs/DEVELOPMENT.md) · [Противники](docs/ENEMIES.md) · [Графика](docs/ART.md) · [История изменений](docs/CHANGELOG.md)
+[Архитектура и тесты](docs/DEVELOPMENT.md) · [Графика](docs/ART.md) · [История изменений](docs/CHANGELOG.md)

@@ -1063,7 +1063,7 @@
 					}
 				},
 				{
-					"type": "enemy_ogre_cb",
+					"type": "EnemyBody",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "Animation 1",
@@ -1075,6 +1075,7 @@
 					"sid": 456031960317149,
 					"tags": "",
 					"instanceVariables": {
+						"SpriteType": "enemy_ogre",
 						"SpriteUid": 0,
 						"State": "idle",
 						"PathCooldown": 0,
@@ -1164,7 +1165,7 @@
 					}
 				},
 				{
-					"type": "enemy_ogre_cb",
+					"type": "EnemyBody",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "Animation 1",
@@ -1176,6 +1177,7 @@
 					"sid": 958620493393052,
 					"tags": "",
 					"instanceVariables": {
+						"SpriteType": "enemy_ogre",
 						"SpriteUid": 0,
 						"State": "idle",
 						"PathCooldown": 0,
@@ -1364,7 +1366,7 @@
 					}
 				},
 				{
-					"type": "enemy_ogre_cb",
+					"type": "EnemyBody",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "Animation 1",
@@ -1376,6 +1378,7 @@
 					"sid": 248424523528703,
 					"tags": "",
 					"instanceVariables": {
+						"SpriteType": "enemy_ogre",
 						"SpriteUid": 0,
 						"State": "idle",
 						"PathCooldown": 0,
