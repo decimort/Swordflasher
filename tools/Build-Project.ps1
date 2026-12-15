@@ -1,4 +1,4 @@
-param([string]$Name = ('Supernova_' + (Get-Date -Format 'yyyyMMdd_HHmmss') + '.c3p'))
+param([string]$Name = ('Swordflasher_' + (Get-Date -Format 'yyyyMMdd_HHmmss') + '.c3p'))
 $ErrorActionPreference = 'Stop'
 if ([IO.Path]::GetFileName($Name) -ne $Name -or [IO.Path]::GetExtension($Name) -ne '.c3p') {
     throw 'Name must be a plain .c3p filename.'
@@ -16,8 +16,8 @@ foreach ($layout in Get-ChildItem -LiteralPath (Join-Path $source 'layouts') -Fi
         throw "Free edition layer limit exceeded in $($layout.Name)"
     }
 }
-foreach ($archive in Get-ChildItem -LiteralPath $projectRoot -File -Filter 'Supernova_*.c3p') {
-    if ($archive.Name -match '^Supernova_\d{8}_\d{6}\.c3p$' -and $archive.DirectoryName -eq $projectRoot) {
+foreach ($archive in Get-ChildItem -LiteralPath $projectRoot -File -Filter 'Swordflasher_*.c3p') {
+    if ($archive.Name -match '^Swordflasher_\d{8}_\d{6}\.c3p$' -and $archive.DirectoryName -eq $projectRoot) {
         Remove-Item -LiteralPath $archive.FullName
     }
 }

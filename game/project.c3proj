@@ -1,7 +1,7 @@
 {
 	"projectFormatVersion": 1,
 	"savedWithRelease": 50604,
-	"name": "Supernova_Project",
+	"name": "Swordflasher",
 	"runtime": "c3",
 	"useWorker": "auto",
 	"bundleAddons": false,

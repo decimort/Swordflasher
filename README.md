@@ -5,7 +5,7 @@
 ## Быстрый старт · Windows
 
 1. Скачайте и распакуйте проект или клонируйте репозиторий. Откройте корневую папку в VS Code.
-2. Нажмите **Ctrl+Shift+B**. В корне появится файл `Supernova_*.c3p`.
+2. Нажмите **Ctrl+Shift+B**. В корне появится файл `Swordflasher_*.c3p`.
 3. В [Construct 3](https://editor.construct.net/) выберите **Open local file**, откройте этот файл и запустите **Preview** со сцены `STARTING_MENU`.
 
 В другой IDE выполните в терминале PowerShell из корня проекта команду сборки.
