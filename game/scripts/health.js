@@ -49,11 +49,12 @@ export function damagePlayer(runtime, player, damage) {
 export function damageEnemy(runtime, entity, damage) {
   if (!applyDamage(runtime, entity, damage)) return;
   const sprite = entity.instVars.SpriteUid ? runtime.getInstanceByUid(entity.instVars.SpriteUid) : null;
-  if (sprite) flash(runtime, sprite, () => entity.instVars.State === "dead");
+  getEntityState(entity).flashUntil = runtime.gameTime + 0.1;
   if (entity.instVars.HP > 0) return;
   entity.instVars.State = "dead";
   entity._deathTimer = CONFIG.deathFadeSeconds;
   disableAllBehaviors(entity);
+  if (entity.behaviors.Solid) entity.behaviors.Solid.isEnabled = false;
   entity.isCollisionEnabled = false;
   if (sprite) {
     sprite.isCollisionEnabled = false;

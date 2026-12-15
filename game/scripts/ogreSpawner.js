@@ -8,8 +8,8 @@ export function spawnEnemies(runtime) {
       entity.instVars.HP = definition.maxHP;
       state.initialized = true;
     }
-    const oldSprite = runtime.getInstanceByUid(entity.instVars.SpriteUid);
-    const oldHitbox = runtime.getInstanceByUid(entity.instVars.HBUid);
+    const oldSprite = entity.instVars.SpriteUid ? runtime.getInstanceByUid(entity.instVars.SpriteUid) : null;
+    const oldHitbox = entity.instVars.HBUid ? runtime.getInstanceByUid(entity.instVars.HBUid) : null;
     const sprite = oldSprite ?? runtime.objects[definition.spriteType].createInstance("world", entity.x, entity.y);
     const hitbox = oldHitbox ?? runtime.objects[definition.hitboxType].createInstance("world", entity.x, entity.y + definition.hurtboxOffsetY);
     entity.instVars.SpriteUid = sprite.uid;
@@ -21,6 +21,7 @@ export function spawnEnemies(runtime) {
     entity.height = definition.colliderHeight;
     entity.isVisible = false;
     entity.isCollisionEnabled = true;
+    if (entity.behaviors.Solid) entity.behaviors.Solid.isEnabled = true;
     sprite.isVisible = true;
     sprite.isCollisionEnabled = false;
     hitbox.isVisible = false;

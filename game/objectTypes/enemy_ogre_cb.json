@@ -53,6 +53,11 @@
 			"behaviorId": "Pathfinding",
 			"name": "Pathfinding",
 			"sid": 235954412260881
+		},
+		{
+			"behaviorId": "solid",
+			"name": "Solid",
+			"sid": 800000000000250
 		}
 	],
 	"effectTypes": [],

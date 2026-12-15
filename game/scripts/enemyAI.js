@@ -13,14 +13,19 @@ export function updateEnemy(runtime, entity, sprite, player, definition) {
     animate(sprite, definition.animations.idle);
     return;
   }
+  const light = runtime.objects.glowing.getFirstInstance();
+  // Detect the centre of the torso, not the feet. Follow the attack pulse.
+  const lit = light && light.opacity > 0 && Math.hypot(
+    (entity.x - light.x) / Math.max(1, Math.abs(light.width) / 2),
+    (entity.y + definition.hurtboxOffsetY - light.y) / Math.max(1, Math.abs(light.height) / 2)
+  ) <= 1;
   const distance = Math.hypot(player.x - entity.x, player.y - entity.y);
   if (entity.instVars.State === "idle") {
     animate(sprite, definition.animations.idle);
-    if (distance <= definition.detectionRange) {
+    if (lit || distance <= definition.attackRange) {
       entity.instVars.State = "massacre";
       entity.instVars.PathCooldown = 0;
-    }
-    return;
+    } else return;
   }
   if (entity.instVars.State === "massacre") {
     if (distance <= definition.attackRange) {
@@ -29,7 +34,13 @@ export function updateEnemy(runtime, entity, sprite, player, definition) {
       state.HitTimer = definition.attackDuration * definition.hitFraction;
       state.HasHit = false;
       pf.stop();
-      animate(sprite, definition.animations.attack);
+      if (sprite) sprite.setAnimation(definition.animations.attack, "beginning");
+      return;
+    }
+    if (!lit) {
+      pf.stop();
+      entity.instVars.State = "idle";
+      animate(sprite, definition.animations.idle);
       return;
     }
     animate(sprite, definition.animations.walk);

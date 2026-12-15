@@ -76,6 +76,7 @@ function runtimeFixture() {
       destroy() { instances.delete(this.uid); types.get(type).splice(types.get(type).indexOf(this), 1); }
     };
     if (type === 'collisionbox') object.behaviors = { '8Направлений': makeMover(), 'НастраиваемоеДвижение': { isEnabled: false }, camera: { isEnabled: true } };
+    if (type.endsWith('_cb')) object.behaviors.Solid = { isEnabled: false };
     if (type.endsWith('_cb')) object.behaviors.Pathfinding = { isEnabled: true, stop() {}, findPath: async () => true, startMoving() {} };
     if (!types.has(type)) types.set(type, []);
     types.get(type).push(object); instances.set(object.uid, object);
@@ -197,6 +198,39 @@ test('death cancels a queued hit and timers respect pause and layout cleanup', (
   timers.clearTimers(runtime); runtime.dt = 1; timers.updateTimers(runtime); assert.equal(fired, false);
 });
 
+test('light triggers pursuit, melee lands once and live bodies block until death', () => {
+  const { runtime, player, enemy } = runtimeFixture();
+  const light = runtime.objects.glowing.getFirstInstance();
+  Object.assign(light, {width:512,height:454});
+  Object.assign(state.getEntityState(player), {lightWidth:512, lightHeight:454});
+  enemy.x = player.x + 300; enemy.y = player.y;
+  runtime.advance();
+  assert.equal(enemy.instVars.State, 'idle');
+  enemy.x = player.x + 180; runtime.advance();
+  assert.equal(enemy.instVars.State, 'massacre');
+  enemy.x = player.x + 80; runtime.advance();
+  assert.equal(enemy.instVars.State, 'attack');
+  runtime.advance(0.85); runtime.advance(0.1);
+  assert.equal(player.instVars.HP, 85);
+  assert.equal(enemy.behaviors.Solid.isEnabled, true);
+  health.damageEnemy(runtime, enemy, 100);
+  assert.equal(enemy.behaviors.Solid.isEnabled, false);
+});
+test('three hits leave a visible quarter bar and normal sprite tint', () => {
+  const {runtime, enemy} = runtimeFixture();
+  runtime.advance();
+  for(let i=0;i<3;i++) {
+    health.damageEnemy(runtime, enemy, 25); runtime.advance(0.05);
+    assert.equal(runtime.getInstanceByUid(enemy.instVars.SpriteUid).colorRgb[1], 0.4);
+    runtime.advance(0.55);
+  }
+  const data = state.getEntityState(enemy);
+  assert.equal(enemy.instVars.HP,25);
+  assert.equal(runtime.getInstanceByUid(enemy.instVars.SpriteUid).colorRgb[1],1);
+  assert.equal(runtime.getInstanceByUid(data.BarUid).isVisible,true);
+  assert.ok(Math.abs(data.DisplayHP-25)<0.1);
+  assert.equal(runtime.getInstanceByUid(data.FillUid).isVisible,true);
+});
 // Structural checks complement the mocked runtime scenarios.
 const sheet = JSON.parse(await fs.readFile(path.join(root, 'game/eventSheets/Gameplay.json'), 'utf8'));
 assert.equal(sheet.events.length, 3);

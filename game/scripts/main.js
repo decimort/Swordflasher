@@ -49,6 +49,7 @@ runOnStartup(runtime => {
         continue;
       }
       (definition.updateAI ?? updateEnemy)(runtime, entity, sprite, player, definition);
+      if (sprite) sprite.colorRgb = runtime.gameTime < state.flashUntil ? [1, 0.4, 0.4] : [1, 1, 1];
       updateEntityBar(runtime, entity, "EnemyHPbar", 0, definition.barOffsetY);
       const dx = entity.instVars.State === "attack" ? player.x - entity.x : entity.x - (state.PrevX ?? entity.x);
       if (Math.abs(dx) > 0.1) state.facing = (dx > 0 ? 1 : -1) * (definition.facesLeft ? -1 : 1);
