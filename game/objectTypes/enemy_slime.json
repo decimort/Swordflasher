@@ -12,10 +12,10 @@
 			{
 				"frames": [
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -26,10 +26,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -40,10 +40,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -54,10 +54,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -79,10 +79,10 @@
 			{
 				"frames": [
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -93,10 +93,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -107,10 +107,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -121,10 +121,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -146,10 +146,10 @@
 			{
 				"frames": [
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -160,10 +160,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -174,10 +174,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -188,10 +188,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -202,10 +202,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -216,10 +216,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -230,10 +230,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -244,10 +244,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -269,10 +269,10 @@
 			{
 				"frames": [
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -283,10 +283,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -297,10 +297,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -311,10 +311,10 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 64,
+						"height": 64,
 						"originX": 0.5,
-						"originY": 0.96875,
+						"originY": 0.875,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,

@@ -68,8 +68,7 @@ function runtimeFixture() {
       getAnimation(name) { return type === "enemy_blob" ? null : { name }; },
       setAnimation(name) {
         this.animationName = name; this.animations.push(name);
-        const sizes = { 'Анимация 1': [23, 40], 'Анимация 2': [30, 39], 'Анимация 3': [40, 39], 'Анимация 4': [120, 80], death: [120, 80] };
-        [this.imageWidth, this.imageHeight] = type === 'Player' ? sizes[name] : [144, 80];
+        [this.imageWidth, this.imageHeight] = [64, 64];
       },
       moveToTop() { this.z = ++z; },
       createMesh() {},
@@ -111,11 +110,11 @@ test('roll returns directly to walking and keeps the same pixel scale', () => {
   runtime.keys.add('KeyD'); runtime.advance();
   controller.requestAction(runtime, 'roll'); runtime.advance();
   assert.equal(player.instVars.State, 'roll');
-  assert.equal(player.width / player.imageWidth, 3);
+  assert.equal(player.width / player.imageWidth, 4);
   runtime.advance(0.2); runtime.advance(0.2); runtime.advance(0.1);
   assert.equal(player.instVars.State, 'walk');
   assert.equal(player.animationName, 'Анимация 2');
-  assert.equal(player.width / player.imageWidth, 3);
+  assert.equal(player.width / player.imageWidth, 4);
   assert.equal(body.behaviors['8Направлений'].maxSpeed, 400);
   assert.equal(body.behaviors['8Направлений'].vectorX, 400);
 });
@@ -555,6 +554,24 @@ for (const [index, name] of ['Gameplay','Floor2','Floor3'].entries()) {
     assert.equal(exits.length,index===2?0:1);
     for(const o of [...foes,...exits,...items.filter(o=>o.type==='Princess')]) assert.ok(visited.has(o.world.x+','+o.world.y));
     assert.ok(visited.has((map.width-192)+',576'));
+  });
+}
+
+for (const type of ['Player','enemy_ogre','enemy_slime','enemy_witch','Princess','floor1','wall_left','wall_right','wall_low','wall_upper']) {
+  const {animations,image}=await readProject('objectTypes/'+type+'.json');
+  const frames=[];
+  if (image) frames.push([type,image]);
+  else for (const anim of [animations,...animations.subfolders].flatMap(folder=>folder.items)) {
+    anim.frames.forEach((frame,i)=>frames.push([type.toLowerCase()+'-'+anim.name.toLowerCase()+'-'+String(i).padStart(3,'0'),frame]));
+  }
+  const files=await Promise.all(frames.map(([name])=>fs.readFile(path.join(root,'game/images',name+'.png'))));
+  test(type+': texture dimensions and anchors',()=>{
+    assert.ok(files.length);
+    frames.forEach(([,frame],i)=>{
+      assert.equal(files[i].readUInt32BE(16),frame.width);
+      assert.equal(files[i].readUInt32BE(20),frame.height);
+      if (!image) assert.deepEqual([frame.width*frame.originX,frame.height*frame.originY],[32,56]);
+    });
   });
 }
 

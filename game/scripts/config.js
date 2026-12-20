@@ -2,7 +2,7 @@ export const CONFIG = Object.freeze({
   firstLevel: "Gameplay",
   deathFadeSeconds: 2,
   playerMaxHP: 100,
-  playerScale: 3,
+  playerScale: 4,
   walkSpeed: 400,
   walkAcceleration: 2200,
   walkDeceleration: 2800,

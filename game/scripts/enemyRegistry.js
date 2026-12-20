@@ -2,7 +2,7 @@ import { getEntityState } from "./entityState.js";
 
 export const MELEE = {
   colliderType: "EnemyBody", hitboxType: "hitbox1",
-  maxHP: 100, spriteScale: 3, facesLeft: true, colliderWidth: 72, colliderHeight: 36,
+  maxHP: 100, spriteScale: 4, facesLeft: true, colliderWidth: 72, colliderHeight: 36,
   hurtboxWidth: 100, hurtboxHeight: 130, hurtboxOffsetY: -62, barOffsetY: -175,
   knockback: 62, pushDuration: 0.16, damage: 15, attackDuration: 1.4, hitFraction: 0.6, attackRange: 96,
   runSpeed: 260, pathInterval: 0.25,
@@ -21,7 +21,7 @@ export const ENEMY_TYPES = [{
   knockback: 96, hopDuration: 0.28, hopDelay: 0.42
 }, {
   id: "witch", spriteType: "enemy_witch", maxHP: 75, knockback: 0,
-  colliderWidth: 60, colliderHeight: 34, hurtboxHeight: 126, barOffsetY: -232,
+  colliderWidth: 60, colliderHeight: 34, hurtboxHeight: 126, barOffsetY: -152,
   updateAI() {} // The arena controller drives the three phases.
 }];
 
