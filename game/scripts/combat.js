@@ -1,3 +1,4 @@
+import { pushEnemy } from "./knockback.js";
 import { CONFIG } from "./config.js";
 import { damageEnemy } from "./health.js";
 import { schedule } from "./timers.js";
@@ -16,17 +17,30 @@ export function tryAttack(runtime, player) {
   schedule(runtime, player, CONFIG.attackHitTime, live => {
     if (live._isDead || getEntityState(live).actionSequence !== sequence) return;
     const hit = runtime.objects.Arrow.createInstance("world", live.x + Math.cos(angle) * CONFIG.attackOffset, live.y - 55 + Math.sin(angle) * CONFIG.attackOffset);
-    hit.width = 112;
-    hit.height = 96;
+    hit.width = CONFIG.attackWidth;
+    hit.height = CONFIG.attackHeight;
     hit.angle = angle;
     hit.isVisible = false;
     hit.isCollisionEnabled = true;
-    for (const { entity } of enemies(runtime)) {
-      if (entity.instVars.State === "dead") continue;
-      const hurtbox = runtime.getInstanceByUid(entity.instVars.HBUid);
-      if (hurtbox && hit.testOverlap(hurtbox)) damageEnemy(runtime, entity, CONFIG.playerDamage);
+    const struck = new Set();
+    const end = runtime.gameTime + CONFIG.attackWindow;
+    function sample() {
+      if (live._isDead || getEntityState(live).actionSequence !== sequence || runtime.gameTime >= end) {
+        hit.destroy();
+        return;
+      }
+      for (const { entity, definition } of enemies(runtime)) {
+        if (entity.instVars.State === "dead" || struck.has(entity)) continue;
+        const hurtbox = runtime.getInstanceByUid(entity.instVars.HBUid);
+        if (hurtbox && hit.testOverlap(hurtbox)) {
+          struck.add(entity);
+          damageEnemy(runtime, entity, CONFIG.playerDamage);
+          pushEnemy(entity, live, angle, definition);
+        }
+      }
+      schedule(runtime, hit, 0, sample);
     }
-    schedule(runtime, hit, 0.12, liveHit => liveHit.destroy());
+    sample();
   });
   return true;
 }

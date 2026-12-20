@@ -85,7 +85,7 @@ function runtimeFixture() {
     types.get(type).push(object); instances.set(object.uid, object);
     return object;
   }
-  for (const name of ['Player', 'collisionbox', 'glowing', 'EnemyBody', 'enemy_ogre', 'hitbox1', 'PlayerHPbar', 'EnemyHPbar', 'HealthFill', 'Arrow', 'test_cb', 'test_sprite', 'enemy_blob', 'enemy_slime']) {
+  for (const name of ['Player', 'collisionbox', 'glowing', 'EnemyBody', 'enemy_ogre', 'hitbox1', 'PlayerHPbar', 'EnemyHPbar', 'HealthFill', 'Arrow', 'test_cb', 'test_sprite', 'enemy_blob', 'enemy_dummy', 'enemy_slime', 'Stairway']) {
     types.set(name, []);
     runtime.objects[name] = { getAnimation: key => ({ name: key }), getAllInstances: () => [...types.get(name)], getFirstInstance: () => types.get(name)[0] ?? null, createInstance: (layer, x, y) => create(name, x, y) };
   }
@@ -318,10 +318,10 @@ test('timers ignore destroyed instances and leave nested actions for the next ti
 test('a new sprite on EnemyBody joins combat without a registry entry', () => {
   const { runtime, enemy, player, create } = runtimeFixture();
   const other = create('EnemyBody', player.x + 70, player.y);
-  other.instVars.SpriteType = 'enemy_slime';
+  other.instVars.SpriteType = 'enemy_dummy';
   runtime.advance();
   const sprite = runtime.getInstanceByUid(other.instVars.SpriteUid);
-  assert.equal(sprite.type, 'enemy_slime');
+  assert.equal(sprite.type, 'enemy_dummy');
   assert.equal(other.instVars.State, 'attack');
   assert.equal(sprite.animationName, 'Attack');
   assert.equal(other.behaviors.Solid.isEnabled, true);
@@ -332,7 +332,7 @@ test('a new sprite on EnemyBody joins combat without a registry entry', () => {
   health.damageEnemy(runtime, other, 25);
   context.spawnEnemies(runtime);
   assert.equal(other.instVars.HP, 75);
-  assert.equal(runtime.objects.enemy_slime.getAllInstances().length, 1);
+  assert.equal(runtime.objects.enemy_dummy.getAllInstances().length, 1);
   assert.equal(runtime.objects.hitbox1.getAllInstances().length, 2);
   health.damageEnemy(runtime, other, 75);
   assert.equal(sprite.animationName, 'death');
@@ -361,18 +361,18 @@ test('a typo cannot leave an invisible obstacle and can be corrected', () => {
   assert.equal(bad.behaviors.Solid.isEnabled, false);
   assert.equal(bad.isCollisionEnabled, false);
   assert.equal(bad.instVars.SpriteUid, 0);
-  bad.instVars.SpriteType = 'enemy_slime';
+  bad.instVars.SpriteType = 'enemy_dummy';
   runtime.advance();
   assert.equal(bad.isCollisionEnabled, true);
-  assert.equal(runtime.getInstanceByUid(bad.instVars.SpriteUid).type, 'enemy_slime');
+  assert.equal(runtime.getInstanceByUid(bad.instVars.SpriteUid).type, 'enemy_dummy');
 });
 
 test('two presets share EnemyBody without duplicating spawns or overwriting stats', () => {
-  registry.ENEMY_TYPES.push({spriteType:'enemy_slime', maxHP:40, animations:{attack:'Jump'}});
+  registry.ENEMY_TYPES.push({spriteType:'enemy_dummy', maxHP:40, animations:{attack:'Jump'}});
   try {
     const { runtime, create, enemy } = runtimeFixture();
     const slime = create('EnemyBody');
-    slime.instVars.SpriteType = 'enemy_slime';
+    slime.instVars.SpriteType = 'enemy_dummy';
     runtime.advance();
     assert.equal(enemy.instVars.HP, 100);
     assert.equal(slime.instVars.HP, 40);
@@ -391,6 +391,126 @@ for (const instance of placed) {
   const sprite = await readProject('objectTypes/' + instance.instanceVariables.SpriteType + '.json');
   assert.equal(sprite['plugin-id'], 'Sprite');
   assert.ok(instance.behaviors.Pathfinding && instance.behaviors.Solid);
+}
+
+test('sword connects during one active window per target, then expires', () => {
+  const { runtime, player, enemy } = runtimeFixture();
+  const original = runtime.objects.Arrow.createInstance;
+  let active = false;
+  runtime.objects.Arrow.createInstance = (...args) => {
+    const hit = original(...args);
+    hit.testOverlap = () => active;
+    return hit;
+  };
+  controller.requestAction(runtime, 'attack');
+  runtime.advance(0.01);
+  runtime.advance(0.17);
+  assert.equal(runtime.objects.Arrow.getAllInstances().length, 0);
+  runtime.advance(0.03);
+  active = true;
+  runtime.advance(0.03);
+  assert.equal(enemy.instVars.HP, 75);
+  runtime.advance(0.03);
+  assert.equal(enemy.instVars.HP, 75);
+  runtime.advance(0.09);
+  assert.equal(runtime.objects.Arrow.getAllInstances().length, 0);
+  controller.requestAction(runtime, 'roll');
+  runtime.advance(0.02);
+  assert.equal(player.instVars.State, 'attack');
+  runtime.advance(0.20);
+  controller.requestAction(runtime, 'roll');
+  runtime.advance(0.05);
+  assert.equal(player.instVars.State, 'roll');
+});
+
+test('push stops before thin walls and corners at a low frame rate', () => {
+  const { runtime, enemy, player } = runtimeFixture();
+  const push = modules.get('knockback.js').namespace;
+  const def = state.getEntityState(enemy).definition;
+  for (const diagonal of [false, true]) {
+    enemy.x = player.x + 100;
+    enemy.y = player.y + (diagonal ? 100 : 0);
+    const limit = enemy.x + 18;
+    enemy.testOverlapSolid = () => enemy.x >= limit && enemy.x < limit + 5;
+    push.pushEnemy(enemy, player, 0, def);
+    runtime.advance(0.4);
+    assert.ok(enemy.x < limit && enemy.x >= limit - 4);
+    assert.equal(state.getEntityState(enemy).push, null);
+  }
+});
+
+test('slime winds up, hops, attacks, takes two hits and releases its collider', () => {
+  const { runtime, player, create } = runtimeFixture();
+  const slime = create('EnemyBody', player.x + 160, player.y);
+  slime.instVars.SpriteType = 'enemy_slime';
+  Object.assign(state.getEntityState(player), {lightWidth:512, lightHeight:454});
+  runtime.advance(0.2);
+  assert.equal(slime.x, player.x + 160);
+  runtime.advance(0.25);
+  assert.ok(slime.x < player.x + 160);
+  assert.ok(state.getEntityState(slime).lift > 0);
+  runtime.advance(0.02);
+  assert.equal(slime.instVars.State,'attack');
+  runtime.advance(0.41);
+  assert.equal(player.instVars.HP,92);
+  health.damageEnemy(runtime,slime,25);
+  assert.equal(slime.instVars.HP,25);
+  health.damageEnemy(runtime,slime,25);
+  assert.equal(slime.behaviors.Solid.isEnabled,false);
+});
+
+test('stairs carry health once, expand light and reset on death', () => {
+  const {runtime, player, create, body} = runtimeFixture();
+  const gate = create('Stairway', body.x, body.y);
+  runtime.layout = {name:'Gameplay'};
+  context.initializeGameplay(runtime);
+  player.instVars.HP = 39;
+  for (const name of ['Floor2','Floor3']) {
+    const width = state.getEntityState(player).lightWidth;
+    runtime.advance(); runtime.advance();
+    assert.equal(runtime.requests.at(-1),name);
+    runtime.layout.name = name;
+    context.initializeGameplay(runtime);
+    assert.equal(player.instVars.HP,39);
+    assert.ok(state.getEntityState(player).lightWidth > width);
+  }
+  runtime.advance();
+  assert.deepEqual(runtime.requests,['Floor2','Floor3']);
+  health.damagePlayer(runtime,player,100);
+  runtime.advance(2.1);
+  assert.equal(runtime.requests.at(-1),'Gameplay');
+  runtime.layout.name = 'Gameplay';
+  context.initializeGameplay(runtime);
+  assert.equal(player.instVars.HP,100);
+  assert.equal(state.getEntityState(player).lightWidth,512);
+});
+
+for (const [index, name] of ['Gameplay','Floor2','Floor3'].entries()) {
+  const map = await readProject('layouts/' + name + '.json');
+  test(name + ': all rooms, enemies and destination reachable with player clearance', () => {
+    assert.equal(map.eventSheet,'Gameplay');
+    assert.equal(map.unboundedScrolling,false);
+    const items = map.layers[0].instances;
+    const walls = items.filter(o=>['wall_upper','invisible_wall'].includes(o.type)).map(o=>o.world);
+    const open = (x,y) => x>=0 && x<map.width && y>=0 && y<map.height && walls.every(w=>{
+      const left=w.x-w.width*w.originX, top=w.y-w.height*w.originY;
+      return x+26<=left || x-26>=left+w.width || y+12<=top || y-12>=top+w.height;
+    });
+    const spawn = items.find(o=>o.type==='collisionbox').world;
+    const queue=[[spawn.x,spawn.y]], visited=new Set();
+    for (const [x,y] of queue) {
+      if (visited.has(x+','+y) || !open(x,y)) continue;
+      visited.add(x+','+y);
+      queue.push([x+32,y],[x-32,y],[x,y+32],[x,y-32]);
+    }
+    const foes=items.filter(o=>o.type==='EnemyBody');
+    assert.equal(foes.length,4+index*2);
+    assert.equal(new Set(foes.map(o=>o.instanceVariables.SpriteType)).size,2);
+    const exits=items.filter(o=>o.type==='Stairway');
+    assert.equal(exits.length,index===2?0:1);
+    for(const o of [...foes,...exits]) assert.ok(visited.has(o.world.x+','+o.world.y));
+    assert.ok(visited.has((map.width-192)+',576'));
+  });
 }
 
 console.log('Completed ' + passed + ' regression scenarios plus JSON geometry checks. Construct Preview is still required.');

@@ -12,6 +12,9 @@ export const CONFIG = Object.freeze({
   inputBufferSeconds: 0.14,
   attackDuration: 0.6,
   attackHitTime: 0.2,
+  attackWindow: 0.1,
+  attackWidth: 112,
+  attackHeight: 96,
   playerDamage: 25,
   playerAttackCooldown: 0.6,
   attackOffset: 55

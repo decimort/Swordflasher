@@ -1,3 +1,5 @@
+import { enterFloor, checkExit } from "./floors.js";
+import { updatePush } from "./knockback.js";
 import { installMenu } from "./menu.js";
 import { CONFIG } from "./config.js";
 import { getEntityState } from "./entityState.js";
@@ -12,6 +14,7 @@ import { updatePlayerDeath } from "./lifecycle.js";
 globalThis.initializeGameplay = runtime => {
   clearTimers(runtime);
   initializePlayer(runtime);
+  enterFloor(runtime);
   spawnEnemies(runtime);
 };
 globalThis.requestPlayerAction = requestAction;
@@ -32,12 +35,12 @@ runOnStartup(runtime => {
       const state = getEntityState(entity);
       const sprite = runtime.getInstanceByUid(entity.instVars.SpriteUid);
       const hurtbox = runtime.getInstanceByUid(entity.instVars.HBUid);
-      if (entity.instVars.State !== "dead") {
+      if (entity.instVars.State !== "dead" && !updatePush(entity, runtime.dt, definition)) {
         (definition.updateAI ?? updateEnemy)(runtime, entity, sprite, player, definition);
       }
       if (sprite) {
         sprite.x = entity.x;
-        sprite.y = entity.y;
+        sprite.y = entity.y - (state.lift ?? 0);
         sprite.width = sprite.imageWidth * definition.spriteScale * (state.facing ?? 1);
         sprite.height = sprite.imageHeight * definition.spriteScale;
       }
@@ -60,6 +63,7 @@ runOnStartup(runtime => {
       if (Math.abs(dx) > 0.1) state.facing = (dx > 0 ? 1 : -1) * (definition.facesLeft ? -1 : 1);
       state.PrevX = entity.x;
     }
+    checkExit(runtime, player);
     // Enemy creation and animation changes can alter Z-order. Enforce it last.
     syncPlayerVisual(runtime);
     for (const type of ["PlayerHPbar", "EnemyHPbar", "HealthFill"]) {

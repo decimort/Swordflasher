@@ -149,7 +149,9 @@
 			"CreditsPanel",
 			"BackButton",
 			"ControlsPanel",
-			"ControlsButton"
+			"ControlsButton",
+			"enemy_slime",
+			"Stairway"
 		],
 		"subfolders": []
 	},
@@ -164,6 +166,8 @@
 		"items": [
 			"STARTING_MENU",
 			"Gameplay",
+			"Floor2",
+			"Floor3",
 			"Game over",
 			"Credits",
 			"Controls"
@@ -283,6 +287,22 @@
 					"name": "menu.js",
 					"type": "application/javascript",
 					"sid": 810000000000001,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "floors.js",
+					"type": "application/javascript",
+					"sid": 870000000000170,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "knockback.js",
+					"type": "application/javascript",
+					"sid": 870000000000171,
 					"script-info": {
 						"purpose": "none"
 					}

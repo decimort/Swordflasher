@@ -7,6 +7,7 @@ export function updateEnemy(runtime, entity, sprite, player, definition) {
   const state = getEntityState(entity);
   const pf = entity.behaviors.Pathfinding;
   if (!pf || entity.instVars.State === "dead") return;
+  state.lift = 0;
   if (player._isDead) {
     pf.stop();
     entity.instVars.State = "idle";
@@ -43,6 +44,16 @@ export function updateEnemy(runtime, entity, sprite, player, definition) {
       entity.instVars.State = "idle";
       animate(sprite, definition.animations.idle);
       return;
+    }
+    if (definition.hopDuration) {
+      const cycle = definition.hopDuration + definition.hopDelay;
+      state.hopTime = ((state.hopTime ?? 0) + runtime.dt) % cycle;
+      if (state.hopTime < definition.hopDelay) {
+        pf.stop();
+        animate(sprite, definition.animations.idle);
+        return;
+      }
+      state.lift = 22 * Math.sin(Math.PI * (state.hopTime - definition.hopDelay) / definition.hopDuration);
     }
     animate(sprite, definition.animations.walk);
     // Move immediately in clear space. Keep pathfinding for blocked routes.
