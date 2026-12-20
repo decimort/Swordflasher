@@ -512,7 +512,8 @@ test('attack aims independently of movement in either direction',()=>{
     runtime.advance(.22);
     assert.equal(player.animationName,side<0?'AttackLeft':'Анимация 3');
     assert.ok(player.width>0);
-    assert.equal(body.behaviors['8Направлений'].vectorX,-side*400);
+    const speed = body.behaviors['8Направлений'].vectorX * -side;
+    assert.ok(speed >= 304 && speed < 315);
     runtime.advance(.4);
     assert.equal(player.instVars.State,'walk');
   }
@@ -563,6 +564,75 @@ test('ending shows the animated princess on every page and returns to menu once'
   }
   events.keydown({code:'Enter'});
   assert.deepEqual(routes,['STARTING_MENU']);
+});
+
+test('camera stops at room edges, crosses an open doorway continuously and stops at corners',()=>{
+  const {runtime,body,enemy,create}=runtimeFixture();
+  const gate=create('Portcullis',1664,768);
+  gate.height=256;
+  gate.behaviors.Solid={isEnabled:true};
+  body.behaviors['СледитьЗа']={isEnabled:true};
+  Object.assign(runtime.layout,{width:4992,height:1792,scrollTo(x,y){this.scrollX=x;this.scrollY=y;}});
+  context.initializeGameplay(runtime);
+  assert.equal(body.behaviors['СледитьЗа'].isEnabled,false);
+  body.x=1500;body.y=768;runtime.advance();
+  assert.equal(runtime.layout.scrollX,1024);
+  body.x=1610;body.y=1550;runtime.advance();
+  assert.equal(runtime.layout.scrollX,1024);
+  assert.equal(runtime.layout.scrollY,1280);
+  health.damageEnemy(runtime,enemy,100);
+  body.y=768;
+  body.x=1663;runtime.advance();
+  const prev=runtime.layout.scrollX;
+  body.x=1665;runtime.advance();
+  assert.ok(Math.abs(runtime.layout.scrollX-prev)<3);
+  body.x=1800;runtime.advance();
+  assert.ok(runtime.layout.scrollX>1665);
+});
+
+test('swing slows smoothly then restores full movement',()=>{
+  const {runtime,player,body}=runtimeFixture();
+  runtime.keys.add('KeyD');
+  controller.requestAction(runtime,'attack');runtime.advance();
+  const mover=body.behaviors['8Направлений'];
+  assert.equal(mover.maxSpeed,400);
+  runtime.advance(.12);assert.ok(mover.maxSpeed>304 && mover.maxSpeed<400);
+  runtime.advance(.12);assert.equal(mover.maxSpeed,304);
+  runtime.advance(.37);assert.equal(mover.maxSpeed,400);
+  assert.equal(player.instVars.State,'walk');
+});
+
+test('individual chase speed is stable and shared with pathfinding',()=>{
+  const {runtime,enemy,create}=runtimeFixture();
+  const second=create('EnemyBody',1250,1250);
+  const slime=create('EnemyBody',1450,1250);
+  slime.instVars.SpriteType='enemy_slime';runtime.advance();
+  const speeds=[enemy,second,slime].map(e=>state.getEntityState(e).definition.runSpeed);
+  assert.notEqual(speeds[0],speeds[1]);
+  assert.ok(speeds[2]>Math.max(speeds[0],speeds[1]));
+  runtime.advance();
+  for(const [i,e] of [enemy,second,slime].entries()) assert.equal(e.behaviors.Pathfinding.maxSpeed,speeds[i]);
+});
+
+test('lethal hit throws enemies away, stops at walls and leaves a non-solid corpse',()=>{
+  for(const wall of [true,false]){
+    const {runtime,enemy,player}=runtimeFixture();
+    enemy.x=player.x+80;enemy.y=player.y;
+    const start=enemy.x;
+    const sprite=runtime.getInstanceByUid(enemy.instVars.SpriteUid);
+    if(wall) runtime.objects.invisible_wall={getAllInstances:()=>[
+      {x:start+80,y:enemy.y,width:36,height:128,originX:.5,originY:.5}]};
+    health.damageEnemy(runtime,enemy,100);
+    runtime.advance(.15);
+    assert.ok(sprite.x>start && sprite.y<player.y);
+    runtime.advance(.7);
+    assert.ok(wall?sprite.x<=start+26:Math.abs(sprite.x-start-90)<.01);
+    assert.equal(sprite.animationName,'corpse');
+    assert.equal(sprite.isCollisionEnabled,false);
+    assert.equal(runtime.getInstanceByUid(enemy.uid),null);
+    runtime.advance(3);
+    assert.ok(runtime.getInstanceByUid(sprite.uid));
+  }
 });
 
 test('stairs carry health once, expand light and reset on death', () => {

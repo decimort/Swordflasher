@@ -19,6 +19,8 @@ function placeInRoom(run, body) {
 export function startRooms(runtime) {
   const gates = [...runtime.objects.Portcullis.getAllInstances()].sort((a,b) => a.x - b.x);
   const run = { gates, wave: 0, phase: "waiting", remaining: 0 };
+  const camera = runtime.objects.collisionbox.getFirstInstance().behaviors["СледитьЗа"];
+  if (camera) camera.isEnabled = false;
   runs.set(runtime, run);
   for (const { entity, definition } of enemies(runtime)) {
     placeInRoom(run, entity);
@@ -68,6 +70,24 @@ function witch(runtime, run, player, targets) {
   if (grounded) targets.push(boss);
 }
 
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+function followRoom(runtime, run, player, room) {
+  const layout = runtime.layout;
+  if (!layout.scrollTo) return;
+  const left = run.gates[room-1], right = run.gates[room];
+  const start = left?.x ?? 0, end = right?.x ?? layout.width;
+  // Leave the bordering masonry visible. A small room stays centred.
+  const half = Math.min(640, (end-start)/2);
+  let x = clamp(player.x, start+half, end-half);
+  for (const gate of [left,right]) {
+    if (!gate || gate.isVisible) continue;
+    const dx = Math.abs(player.x-gate.x), dy = Math.abs(player.y-gate.y);
+    const blend = clamp(1-dx/420,0,1) * clamp(1-(dy-gate.height/2)/200,0,1);
+    x += (player.x-x) * blend*blend*(3-2*blend);
+  }
+  layout.scrollTo(x, clamp(player.y-48,512,layout.height-512));
+}
+
 export function updateRooms(runtime, player) {
   const run = runs.get(runtime);
   if (!run || player._isDead) return;
@@ -83,6 +103,7 @@ export function updateRooms(runtime, player) {
     gate.isCollisionEnabled = locked;
     gate.behaviors.Solid.isEnabled = locked;
   }
+  followRoom(runtime,run,player,room);
   run.remaining = groups.flat().length;
   const targets = groups[room].filter(e => e !== run.boss);
   const arena = groups[room].includes(run.boss);

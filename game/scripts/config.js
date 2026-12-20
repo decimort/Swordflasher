@@ -4,6 +4,7 @@ export const CONFIG = Object.freeze({
   playerMaxHP: 100,
   playerScale: 4,
   walkSpeed: 400,
+  swingSlowdown: 0.24,
   walkAcceleration: 2200,
   walkDeceleration: 2800,
   rollSpeed: 600,

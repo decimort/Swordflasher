@@ -35,6 +35,12 @@ export function spawnEnemies(runtime) {
     entity.instVars.State = "idle";
     entity.instVars.PathCooldown = 0;
     Object.assign(state, { definition: def, MaxHP: def.maxHP, DisplayHP: def.maxHP, PrevX: entity.x });
+    // Stable variation per spawn keeps pursuers from moving in lockstep.
+    const pf = entity.behaviors.Pathfinding;
+    if (def.id === "ogre" || def.id === "slime") {
+      def.runSpeed = Math.round(def.runSpeed * (1 + ((entity.uid * 7) % 17 - 8) / 100));
+      if (pf) pf.maxSpeed = def.runSpeed;
+    }
     entity.width = def.colliderWidth;
     entity.height = def.colliderHeight;
     entity.isVisible = false;

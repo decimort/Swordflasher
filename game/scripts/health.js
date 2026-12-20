@@ -52,7 +52,14 @@ export function damageEnemy(runtime, entity, damage) {
   getEntityState(entity).flashUntil = runtime.gameTime + 0.1;
   if (entity.instVars.HP > 0) return;
   entity.instVars.State = "dead";
-  entity._deathTimer = CONFIG.deathFadeSeconds;
+  const state = getEntityState(entity);
+  const def = state.definition;
+  entity._deathTimer = def?.fallTime ?? CONFIG.deathFadeSeconds;
+  if (def?.deathDistance) {
+    const player = runtime.objects.Player.getFirstInstance();
+    const angle = Math.atan2(entity.y-player.y, entity.x-player.x);
+    state.fall = { x: Math.cos(angle), y: Math.sin(angle), elapsed: 0, lift: state.lift ?? 0 };
+  }
   disableAllBehaviors(entity);
   if (entity.behaviors.Solid) entity.behaviors.Solid.isEnabled = false;
   entity.isCollisionEnabled = false;

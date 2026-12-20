@@ -1,6 +1,6 @@
 import { startRooms, updateRooms } from "./encounters.js";
 import { enterFloor, checkExit } from "./floors.js";
-import { updatePush } from "./knockback.js";
+import { updatePush, updateFall } from "./knockback.js";
 import { installMenu } from "./menu.js";
 import { CONFIG } from "./config.js";
 import { getEntityState } from "./entityState.js";
@@ -37,7 +37,8 @@ runOnStartup(runtime => {
       const state = getEntityState(entity);
       const sprite = runtime.getInstanceByUid(entity.instVars.SpriteUid);
       const hurtbox = runtime.getInstanceByUid(entity.instVars.HBUid);
-      if (entity.instVars.State !== "dead" && !updatePush(entity, runtime.dt, definition)) {
+      if (entity.instVars.State === "dead") updateFall(runtime, entity, definition);
+      else if (!updatePush(entity, runtime.dt, definition)) {
         (definition.updateAI ?? updateEnemy)(runtime, entity, sprite, player, definition);
       }
       if (sprite) {
@@ -49,10 +50,15 @@ runOnStartup(runtime => {
       if (hurtbox) { hurtbox.x = entity.x; hurtbox.y = entity.y + definition.hurtboxOffsetY; }
       if (entity.instVars.State === "dead") {
         entity._deathTimer = Math.max(0, entity._deathTimer - runtime.dt);
-        if (sprite) sprite.opacity = entity._deathTimer / CONFIG.deathFadeSeconds;
+        if (sprite && !definition.fallTime) sprite.opacity = entity._deathTimer / CONFIG.deathFadeSeconds;
         hideEntityBar(runtime, entity);
         if (entity._deathTimer <= 0) {
-          if (sprite) sprite.destroy();
+          if (sprite && definition.fallTime && sprite.getAnimation("corpse")) {
+            sprite.setAnimation("corpse","beginning");
+            sprite.opacity = 0.82;
+            const floor = runtime.objects.floor1?.getFirstInstance();
+            if (floor) sprite.moveAdjacentToInstance(floor,true);
+          } else if (sprite) sprite.destroy();
           if (hurtbox) hurtbox.destroy();
           destroyEntityBar(runtime, entity);
           entity.destroy();

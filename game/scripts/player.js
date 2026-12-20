@@ -101,6 +101,11 @@ export function updatePlayer(runtime) {
     if (state.rollDirection.x) state.facing = Math.sign(state.rollDirection.x);
     return;
   }
+  const swing = player.instVars.State === "attack" ? state.elapsed / CONFIG.attackDuration : 0;
+  // Peak resistance coincides with the sword’s active frame, then eases out.
+  const phase = swing < 0.4 ? swing / 0.4 : (1 - swing) / 0.6;
+  const weight = Math.sin(phase * Math.PI / 2);
+  mover.maxSpeed = CONFIG.walkSpeed * (1 - CONFIG.swingSlowdown * weight);
   if (direction.x) mover.simulateControl(direction.x > 0 ? "right" : "left");
   if (direction.y) mover.simulateControl(direction.y > 0 ? "down" : "up");
   if (player.instVars.State === "attack") return;
