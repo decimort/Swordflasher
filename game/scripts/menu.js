@@ -55,6 +55,7 @@ export function installMenu(runtime) {
       endingTime += runtime.dt;
       const panel = runtime.objects.EndPanel.getFirstInstance();
       panel.opacity = Math.min(1, endingTime * 2.5);
+      runtime.objects.Princess.getFirstInstance().opacity = panel.opacity;
       if (endingTime > 6 && page < 2) advanceEnding();
       return;
     }

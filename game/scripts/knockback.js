@@ -19,6 +19,8 @@ export function displace(entity, dx, dy) {
 export function pushEnemy(entity, player, angle, definition) {
   if (entity.instVars.State === "dead" || !definition.knockback) return;
   const state = getEntityState(entity);
+  // A committed strike can still be dodged or stopped with a killing blow.
+  if (entity.instVars.State === "attack" && state.HitTimer > 0 && state.HitTimer <= 0.18) return;
   const dx = entity.x - player.x, dy = entity.y - player.y;
   const direction = dx || dy ? Math.atan2(dy, dx) : angle;
   entity.behaviors.Pathfinding?.stop();

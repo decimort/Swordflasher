@@ -16,7 +16,7 @@ function transition(player, next) {
   player.instVars.State = next;
   state.elapsed = 0;
   state.actionSequence = (state.actionSequence ?? 0) + 1;
-  const animation = ANIMATIONS[next];
+  const animation = next === "attack" && state.facing < 0 ? "AttackLeft" : ANIMATIONS[next];
   if (player.animationName !== animation) player.setAnimation(animation, "beginning");
 }
 
@@ -85,6 +85,7 @@ export function updatePlayer(runtime) {
       state.nextRollTime = runtime.gameTime + CONFIG.rollCooldown;
       transition(player, "roll");
     } else if (action === "attack" && runtime.gameTime >= (state.nextAttackTime ?? 0)) {
+      state.facing = runtime.mouse.getMouseX("world") < player.x ? -1 : 1;
       transition(player, "attack");
       tryAttack(runtime, player);
     }
@@ -100,9 +101,10 @@ export function updatePlayer(runtime) {
     if (state.rollDirection.x) state.facing = Math.sign(state.rollDirection.x);
     return;
   }
-  if (player.instVars.State === "attack") { mover.stop(); return; }
-  if (direction.x) { mover.simulateControl(direction.x > 0 ? "right" : "left"); state.facing = Math.sign(direction.x); }
+  if (direction.x) mover.simulateControl(direction.x > 0 ? "right" : "left");
   if (direction.y) mover.simulateControl(direction.y > 0 ? "down" : "up");
+  if (player.instVars.State === "attack") return;
+  if (direction.x) state.facing = Math.sign(direction.x);
   transition(player, direction.moving || mover.speed > 15 ? "walk" : "idle");
 }
 
@@ -112,8 +114,9 @@ export function syncPlayerVisual(runtime) {
   if (!player || !body) return;
   player.x = body.x;
   player.y = body.y;
-  // Keep the source pixel scale constant when cropped frame sizes change.
-  player.width = player.imageWidth * CONFIG.playerScale * (getEntityState(player).facing ?? 1);
+  // The left swing is already mirrored in the animation frames.
+  const flip = player.instVars.State === "attack" ? 1 : (getEntityState(player).facing ?? 1);
+  player.width = player.imageWidth * CONFIG.playerScale * flip;
   player.height = player.imageHeight * CONFIG.playerScale;
   const glowing = runtime.objects.glowing.getFirstInstance();
   if (glowing) {

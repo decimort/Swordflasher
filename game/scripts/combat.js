@@ -1,3 +1,4 @@
+import { blockedByPartition } from "./encounters.js";
 import { pushEnemy } from "./knockback.js";
 import { CONFIG } from "./config.js";
 import { damageEnemy } from "./health.js";
@@ -30,7 +31,7 @@ export function tryAttack(runtime, player) {
         return;
       }
       for (const { entity, definition } of enemies(runtime)) {
-        if (entity.instVars.State === "dead" || struck.has(entity)) continue;
+        if (entity.instVars.State === "dead" || struck.has(entity) || blockedByPartition(runtime, live, entity)) continue;
         const hurtbox = runtime.getInstanceByUid(entity.instVars.HBUid);
         if (hurtbox && hit.testOverlap(hurtbox)) {
           struck.add(entity);

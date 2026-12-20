@@ -1,3 +1,5 @@
+import { blockedByPartition } from "./encounters.js";
+import { displace } from "./knockback.js";
 import { damagePlayer } from "./health.js";
 import { getEntityState } from "./entityState.js";
 function animate(sprite, name) {
@@ -8,7 +10,7 @@ export function updateEnemy(runtime, entity, sprite, player, definition) {
   const pf = entity.behaviors.Pathfinding;
   if (!pf || entity.instVars.State === "dead") return;
   state.lift = 0;
-  if (player._isDead) {
+  if (player._isDead || blockedByPartition(runtime, entity, player)) {
     pf.stop();
     entity.instVars.State = "idle";
     animate(sprite, definition.animations.idle);
@@ -35,6 +37,7 @@ export function updateEnemy(runtime, entity, sprite, player, definition) {
       state.AttackTimer = definition.attackDuration;
       state.HitTimer = definition.attackDuration * definition.hitFraction;
       state.HasHit = false;
+      state.lungeLeft = definition.lunge;
       pf.stop();
       if (sprite) sprite.setAnimation(definition.animations.attack, "beginning");
       return;
@@ -91,9 +94,16 @@ export function updateEnemy(runtime, entity, sprite, player, definition) {
   if (entity.instVars.State === "attack") {
     state.AttackTimer -= runtime.dt;
     state.HitTimer -= runtime.dt;
+    // Spend only the part of this tick inside the last 180 ms of wind-up.
+    if (!state.HasHit && state.HitTimer < 0.18 && distance > 64) {
+      const dt = Math.max(0, Math.min(0.18, state.HitTimer + runtime.dt) - Math.max(0, state.HitTimer));
+      const step = Math.min(distance - 64, state.lungeLeft, definition.lunge * dt / 0.18);
+      state.lungeLeft -= step;
+      if (step > 0) displace(entity, (player.x-entity.x)*step/distance, (player.y-entity.y)*step/distance);
+    }
     if (!state.HasHit && state.HitTimer <= 0) {
       state.HasHit = true;
-      if (distance <= definition.attackRange + 20) damagePlayer(runtime, player, definition.damage);
+      if (Math.hypot(player.x-entity.x, player.y-entity.y) <= definition.attackRange + 20) damagePlayer(runtime, player, definition.damage);
     }
     if (state.AttackTimer <= 0) {
       entity.instVars.State = "massacre";

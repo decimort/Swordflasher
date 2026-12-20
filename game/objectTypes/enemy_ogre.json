@@ -199,7 +199,7 @@
 						"fileType": "image/png",
 						"imageSpriteId": 7060910,
 						"useCollisionPoly": true,
-						"duration": 1,
+						"duration": 0.75,
 						"tag": ""
 					},
 					{
@@ -213,7 +213,7 @@
 						"fileType": "image/png",
 						"imageSpriteId": 4242730,
 						"useCollisionPoly": true,
-						"duration": 1,
+						"duration": 0.75,
 						"tag": ""
 					},
 					{
@@ -227,7 +227,7 @@
 						"fileType": "image/png",
 						"imageSpriteId": 6207111,
 						"useCollisionPoly": true,
-						"duration": 1,
+						"duration": 0.75,
 						"tag": ""
 					},
 					{
@@ -241,7 +241,7 @@
 						"fileType": "image/png",
 						"imageSpriteId": 6032928,
 						"useCollisionPoly": true,
-						"duration": 1,
+						"duration": 0.75,
 						"tag": ""
 					},
 					{
@@ -269,7 +269,7 @@
 						"fileType": "image/png",
 						"imageSpriteId": 5978067,
 						"useCollisionPoly": true,
-						"duration": 1,
+						"duration": 1.5,
 						"tag": ""
 					},
 					{
@@ -283,7 +283,7 @@
 						"fileType": "image/png",
 						"imageSpriteId": 6728833,
 						"useCollisionPoly": true,
-						"duration": 1,
+						"duration": 1.5,
 						"tag": ""
 					}
 				],
@@ -293,7 +293,7 @@
 				"isPingPong": false,
 				"repeatCount": 1,
 				"repeatTo": 0,
-				"speed": 5
+				"speed": 8
 			},
 			{
 				"frames": [

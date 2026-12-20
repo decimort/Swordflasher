@@ -484,7 +484,14 @@ test('gates block until death and the witch requires three waves before rescue',
     for(const e of mobs) health.damageEnemy(runtime,e,100);
     runtime.advance();
     assert.equal(runtime.objects.RunStatus.getFirstInstance().animationName,'Strike');
-    if(i===0) runtime.gameTime+=10;
+    if(i===0) {
+      body.x=900;
+      runtime.gameTime+=10;
+      runtime.advance();
+      health.damageEnemy(runtime,boss,25);
+      assert.equal(boss.instVars.HP,hp);
+      body.x=1900;
+    }
     else health.damageEnemy(runtime,boss,25);
     runtime.advance();
   }
@@ -492,6 +499,70 @@ test('gates block until death and the witch requires three waves before rescue',
   body.x=3000;
   runtime.advance();
   assert.equal(runtime.requests.at(-1),'Ending');
+});
+
+test('attack aims independently of movement in either direction',()=>{
+  for (const side of [-1,1]) {
+    const {runtime,player,body}=runtimeFixture();
+    runtime.mouse.getMouseX=()=>player.x+side*100;
+    runtime.keys.add(side<0?'KeyD':'KeyA');
+    controller.requestAction(runtime,'attack');
+    runtime.advance();
+    runtime.mouse.getMouseX=()=>player.x-side*100;
+    runtime.advance(.22);
+    assert.equal(player.animationName,side<0?'AttackLeft':'Анимация 3');
+    assert.ok(player.width>0);
+    assert.equal(body.behaviors['8Направлений'].vectorX,-side*400);
+    runtime.advance(.4);
+    assert.equal(player.instVars.State,'walk');
+  }
+});
+
+test('ogre follows a short retreat but misses a full dodge',()=>{
+  for (const retreat of [55,160]) {
+    const {runtime,body,enemy,player}=runtimeFixture();
+    enemy.x=body.x+100;enemy.y=body.y;
+    runtime.advance();
+    body.x-=retreat;
+    runtime.advance(.2);
+    modules.get('knockback.js').namespace.pushEnemy(enemy,player,0,state.getEntityState(enemy).definition);
+    assert.equal(enemy.instVars.State,'attack');
+    runtime.advance(.18);
+    assert.equal(player.instVars.HP,retreat===55?85:100);
+    runtime.advance(.15);
+    assert.equal(player.instVars.HP,retreat===55?85:100);
+  }
+});
+
+test('closed gate prevents damage from either side even within melee range',()=>{
+  const {runtime,create,body,enemy,player}=runtimeFixture();
+  const gate=create('Portcullis',body.x+40,body.y);
+  gate.behaviors.Solid={isEnabled:true};
+  create('EnemyBody',body.x-800,body.y);
+  Object.assign(enemy,{x:body.x+80,y:body.y});
+  context.initializeGameplay(runtime);
+  controller.requestAction(runtime,'attack');
+  for(let i=0;i<12;i++) runtime.advance(.05);
+  assert.equal(player.instVars.HP,100);
+  assert.equal(enemy.instVars.HP,100);
+});
+
+const ending=await readProject('layouts/Ending.json');
+test('ending shows the animated princess on every page and returns to menu once',()=>{
+  const items=ending.layers[0].instances;
+  assert.ok(items.findIndex(o=>o.type==='Princess')>items.findIndex(o=>o.type==='EndPanel'));
+  const events={},routes=[],princess={},panel={setAnimation(name){this.pose=name;}};
+  const runtime={layout:{name:'Ending'},dt:.6,objects:{Princess:{getFirstInstance:()=>princess},EndPanel:{getFirstInstance:()=>panel}},
+    addEventListener:(k,v)=>events[k]=v,goToLayout:n=>routes.push(n)};
+  modules.get('menu.js').namespace.installMenu(runtime);
+  events.afteranylayoutstart();
+  for(let i=1;i<=3;i++){
+    events.tick();assert.equal(princess.opacity,1);
+    events.keydown({code:'Enter'});
+    if(i<3)assert.equal(panel.pose,'Scene'+i);
+  }
+  events.keydown({code:'Enter'});
+  assert.deepEqual(routes,['STARTING_MENU']);
 });
 
 test('stairs carry health once, expand light and reset on death', () => {

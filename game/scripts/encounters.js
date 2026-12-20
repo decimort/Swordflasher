@@ -53,12 +53,6 @@ function witch(runtime, run, player, targets) {
   const boss = run.boss;
   const state = getEntityState(boss);
   const sprite = runtime.getInstanceByUid(boss.instVars.SpriteUid);
-  const landed = run.phase === "vulnerable";
-  if (landed && (boss.instVars.HP < run.hp || runtime.gameTime >= run.until)) {
-    if (boss.instVars.HP < run.hp) run.wave++;
-    state.shielded = true;
-    run.phase = "waiting";
-  }
   if (run.phase === "waiting" && !targets.length) summon(runtime, run, player);
   else if (run.phase === "wave" && !targets.length) {
     run.phase = "vulnerable";
@@ -92,6 +86,20 @@ export function updateRooms(runtime, player) {
   run.remaining = groups.flat().length;
   const targets = groups[room].filter(e => e !== run.boss);
   const arena = groups[room].includes(run.boss);
+  const boss = run.boss;
+  if (run.phase === "vulnerable" && boss && groups.some(group => group.includes(boss))) {
+    // Retreating must not extend the strike window or discard a successful hit.
+    if (boss.instVars.HP < run.hp || runtime.gameTime >= run.until) {
+      if (boss.instVars.HP < run.hp) run.wave++;
+      const state = getEntityState(boss);
+      state.shielded = true;
+      if (!arena) {
+        state.lift = 68;
+        runtime.getInstanceByUid(boss.instVars.SpriteUid)?.setAnimation("Idle","beginning");
+      }
+      run.phase = "waiting";
+    }
+  }
   if (arena) witch(runtime, run, player, targets);
   const exit = runtime.objects.Stairway.getFirstInstance();
   if (exit) exit.isVisible = !run.remaining;
@@ -119,6 +127,16 @@ export function updateRooms(runtime, player) {
   hud.x = runtime.layout.scrollX;
   hud.y = runtime.layout.scrollY - 454;
   hud.moveToTop();
+}
+
+// Rooms are separated by a continuous wall except at the portcullis.
+export function blockedByPartition(runtime, from, to) {
+  for (const gate of runs.get(runtime)?.gates ?? []) {
+    if (gate.x <= Math.min(from.x,to.x) || gate.x >= Math.max(from.x,to.x)) continue;
+    const y = from.y + (to.y-from.y)*(gate.x-from.x)/(to.x-from.x);
+    if (gate.isVisible || Math.abs(y-gate.y) >= gate.height/2) return true;
+  }
+  return false;
 }
 
 export function cleared(runtime) {
