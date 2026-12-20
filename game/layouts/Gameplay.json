@@ -25,8 +25,8 @@
 						"blend-margin-x": 0.1,
 						"blend-margin-y": 0.1
 					},
-					"uid": 1000,
-					"sid": 870000000000007,
+					"uid": 1157,
+					"sid": 870000000000212,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -34,10 +34,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 128,
+						"x": 0,
 						"y": 128,
-						"width": 2816,
-						"height": 1024,
+						"width": 4992,
+						"height": 1536,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -69,8 +69,8 @@
 						"blend-margin-x": 0.1,
 						"blend-margin-y": 0.1
 					},
-					"uid": 1001,
-					"sid": 870000000000008,
+					"uid": 1158,
+					"sid": 870000000000213,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -88,7 +88,7 @@
 					"world": {
 						"x": 0,
 						"y": 0,
-						"width": 3072,
+						"width": 4992,
 						"height": 128,
 						"originX": 0,
 						"originY": 0,
@@ -121,8 +121,8 @@
 						"blend-margin-x": 0.1,
 						"blend-margin-y": 0.1
 					},
-					"uid": 1002,
-					"sid": 870000000000009,
+					"uid": 1159,
+					"sid": 870000000000214,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -131,8 +131,8 @@
 					"locked": false,
 					"world": {
 						"x": 0,
-						"y": 1152,
-						"width": 3072,
+						"y": 1664,
+						"width": 4992,
 						"height": 128,
 						"originX": 0,
 						"originY": 0,
@@ -155,8 +155,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 1003,
-					"sid": 870000000000010,
+					"uid": 1160,
+					"sid": 870000000000215,
 					"tags": "",
 					"instanceVariables": {
 						"last_move_direction": 0
@@ -174,9 +174,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1536,
-						"y": 1216,
-						"width": 3072,
+						"x": 2496,
+						"y": 1728,
+						"width": 4992,
 						"height": 128,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -209,8 +209,8 @@
 						"blend-margin-x": 0.1,
 						"blend-margin-y": 0.1
 					},
-					"uid": 1004,
-					"sid": 870000000000011,
+					"uid": 1161,
+					"sid": 870000000000216,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -221,7 +221,7 @@
 						"x": 0,
 						"y": 128,
 						"width": 128,
-						"height": 1024,
+						"height": 1536,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -243,8 +243,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 1005,
-					"sid": 870000000000012,
+					"uid": 1162,
+					"sid": 870000000000217,
 					"tags": "",
 					"instanceVariables": {
 						"last_move_direction": 0
@@ -262,10 +262,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 64,
-						"y": 640,
-						"width": 128,
-						"height": 1024,
+						"x": 18,
+						"y": 896,
+						"width": 36,
+						"height": 1536,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -297,8 +297,8 @@
 						"blend-margin-x": 0.1,
 						"blend-margin-y": 0.1
 					},
-					"uid": 1006,
-					"sid": 870000000000013,
+					"uid": 1163,
+					"sid": 870000000000218,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -306,10 +306,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 2944,
+						"x": 4864,
 						"y": 128,
 						"width": 128,
-						"height": 1024,
+						"height": 1536,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -331,8 +331,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 1007,
-					"sid": 870000000000014,
+					"uid": 1164,
+					"sid": 870000000000219,
 					"tags": "",
 					"instanceVariables": {
 						"last_move_direction": 0
@@ -350,10 +350,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 3008,
-						"y": 640,
-						"width": 128,
-						"height": 1024,
+						"x": 4974,
+						"y": 896,
+						"width": 36,
+						"height": 1536,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -385,8 +385,8 @@
 						"blend-margin-x": 0.1,
 						"blend-margin-y": 0.1
 					},
-					"uid": 1008,
-					"sid": 870000000000015,
+					"uid": 1165,
+					"sid": 870000000000220,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -394,10 +394,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1024,
+						"x": 1554,
 						"y": 128,
 						"width": 128,
-						"height": 384,
+						"height": 512,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -419,8 +419,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 1009,
-					"sid": 870000000000016,
+					"uid": 1166,
+					"sid": 870000000000221,
 					"tags": "",
 					"instanceVariables": {
 						"last_move_direction": 0
@@ -438,10 +438,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1088,
-						"y": 320,
-						"width": 128,
-						"height": 384,
+						"x": 1664,
+						"y": 384,
+						"width": 36,
+						"height": 512,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -473,8 +473,8 @@
 						"blend-margin-x": 0.1,
 						"blend-margin-y": 0.1
 					},
-					"uid": 1010,
-					"sid": 870000000000017,
+					"uid": 1167,
+					"sid": 870000000000222,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -482,54 +482,96 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1024,
+						"x": 1646,
+						"y": 896,
+						"width": 128,
+						"height": 768,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "invisible_wall",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 1168,
+					"sid": 870000000000223,
+					"tags": "",
+					"instanceVariables": {
+						"last_move_direction": 0
+					},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1664,
+						"y": 1280,
+						"width": 36,
+						"height": 768,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Portcullis",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Idle",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 1169,
+					"sid": 870000000000224,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1664,
 						"y": 768,
-						"width": 128,
-						"height": 384,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "invisible_wall",
-					"properties": {
-						"initially-visible": false,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 1011,
-					"sid": 870000000000018,
-					"tags": "",
-					"instanceVariables": {
-						"last_move_direction": 0
-					},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1088,
-						"y": 960,
-						"width": 128,
-						"height": 384,
+						"width": 36,
+						"height": 256,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -561,8 +603,8 @@
 						"blend-margin-x": 0.1,
 						"blend-margin-y": 0.1
 					},
-					"uid": 1012,
-					"sid": 870000000000019,
+					"uid": 1170,
+					"sid": 870000000000225,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -570,10 +612,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 2048,
+						"x": 3218,
 						"y": 128,
 						"width": 128,
-						"height": 256,
+						"height": 768,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -595,8 +637,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 1013,
-					"sid": 870000000000020,
+					"uid": 1171,
+					"sid": 870000000000226,
 					"tags": "",
 					"instanceVariables": {
 						"last_move_direction": 0
@@ -614,10 +656,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 2112,
-						"y": 256,
-						"width": 128,
-						"height": 256,
+						"x": 3328,
+						"y": 512,
+						"width": 36,
+						"height": 768,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -649,8 +691,8 @@
 						"blend-margin-x": 0.1,
 						"blend-margin-y": 0.1
 					},
-					"uid": 1014,
-					"sid": 870000000000021,
+					"uid": 1172,
+					"sid": 870000000000227,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -658,8 +700,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 2048,
-						"y": 640,
+						"x": 3310,
+						"y": 1152,
 						"width": 128,
 						"height": 512,
 						"originX": 0,
@@ -683,8 +725,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 1015,
-					"sid": 870000000000022,
+					"uid": 1173,
+					"sid": 870000000000228,
 					"tags": "",
 					"instanceVariables": {
 						"last_move_direction": 0
@@ -702,10 +744,52 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 2112,
-						"y": 896,
-						"width": 128,
+						"x": 3328,
+						"y": 1408,
+						"width": 36,
 						"height": 512,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Portcullis",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Idle",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 1174,
+					"sid": 870000000000229,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 3328,
+						"y": 1024,
+						"width": 36,
+						"height": 256,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -737,8 +821,8 @@
 						"blend-margin-x": 0.1,
 						"blend-margin-y": 0.1
 					},
-					"uid": 1016,
-					"sid": 870000000000023,
+					"uid": 1175,
+					"sid": 870000000000230,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -754,111 +838,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 512,
-						"y": 256,
-						"width": 128,
-						"height": 128,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "wall_upper",
-					"properties": {
-						"initially-visible": true,
-						"origin": "top-left",
-						"wrap-horizontal": "repeat",
-						"wrap-vertical": "repeat",
-						"image-offset-x": 0,
-						"image-offset-y": 0,
-						"image-scale-x": 1,
-						"image-scale-y": 1,
-						"image-angle": 0,
-						"enable-tile-randomization": false,
-						"x-random": 1,
-						"y-random": 1,
-						"angle-random": 1,
-						"blend-margin-x": 0.1,
-						"blend-margin-y": 0.1
-					},
-					"uid": 1017,
-					"sid": 870000000000024,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 512,
-						"y": 896,
-						"width": 128,
-						"height": 128,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "wall_upper",
-					"properties": {
-						"initially-visible": true,
-						"origin": "top-left",
-						"wrap-horizontal": "repeat",
-						"wrap-vertical": "repeat",
-						"image-offset-x": 0,
-						"image-offset-y": 0,
-						"image-scale-x": 1,
-						"image-scale-y": 1,
-						"image-angle": 0,
-						"enable-tile-randomization": false,
-						"x-random": 1,
-						"y-random": 1,
-						"angle-random": 1,
-						"blend-margin-x": 0.1,
-						"blend-margin-y": 0.1
-					},
-					"uid": 1018,
-					"sid": 870000000000025,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1536,
+						"x": 640,
 						"y": 384,
 						"width": 128,
 						"height": 128,
@@ -893,8 +873,8 @@
 						"blend-margin-x": 0.1,
 						"blend-margin-y": 0.1
 					},
-					"uid": 1019,
-					"sid": 870000000000026,
+					"uid": 1176,
+					"sid": 870000000000231,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -910,8 +890,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1536,
-						"y": 768,
+						"x": 768,
+						"y": 1152,
 						"width": 128,
 						"height": 128,
 						"originX": 0,
@@ -945,8 +925,60 @@
 						"blend-margin-x": 0.1,
 						"blend-margin-y": 0.1
 					},
-					"uid": 1020,
-					"sid": 870000000000027,
+					"uid": 1177,
+					"sid": 870000000000232,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2176,
+						"y": 896,
+						"width": 128,
+						"height": 128,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "wall_upper",
+					"properties": {
+						"initially-visible": true,
+						"origin": "top-left",
+						"wrap-horizontal": "repeat",
+						"wrap-vertical": "repeat",
+						"image-offset-x": 0,
+						"image-offset-y": 0,
+						"image-scale-x": 1,
+						"image-scale-y": 1,
+						"image-angle": 0,
+						"enable-tile-randomization": false,
+						"x-random": 1,
+						"y-random": 1,
+						"angle-random": 1,
+						"blend-margin-x": 0.1,
+						"blend-margin-y": 0.1
+					},
+					"uid": 1178,
+					"sid": 870000000000233,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -963,7 +995,163 @@
 					"locked": false,
 					"world": {
 						"x": 2560,
-						"y": 640,
+						"y": 512,
+						"width": 128,
+						"height": 128,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "wall_upper",
+					"properties": {
+						"initially-visible": true,
+						"origin": "top-left",
+						"wrap-horizontal": "repeat",
+						"wrap-vertical": "repeat",
+						"image-offset-x": 0,
+						"image-offset-y": 0,
+						"image-scale-x": 1,
+						"image-scale-y": 1,
+						"image-angle": 0,
+						"enable-tile-randomization": false,
+						"x-random": 1,
+						"y-random": 1,
+						"angle-random": 1,
+						"blend-margin-x": 0.1,
+						"blend-margin-y": 0.1
+					},
+					"uid": 1179,
+					"sid": 870000000000234,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2816,
+						"y": 1152,
+						"width": 128,
+						"height": 128,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "wall_upper",
+					"properties": {
+						"initially-visible": true,
+						"origin": "top-left",
+						"wrap-horizontal": "repeat",
+						"wrap-vertical": "repeat",
+						"image-offset-x": 0,
+						"image-offset-y": 0,
+						"image-scale-x": 1,
+						"image-scale-y": 1,
+						"image-angle": 0,
+						"enable-tile-randomization": false,
+						"x-random": 1,
+						"y-random": 1,
+						"angle-random": 1,
+						"blend-margin-x": 0.1,
+						"blend-margin-y": 0.1
+					},
+					"uid": 1180,
+					"sid": 870000000000235,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 3840,
+						"y": 512,
+						"width": 128,
+						"height": 128,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "wall_upper",
+					"properties": {
+						"initially-visible": true,
+						"origin": "top-left",
+						"wrap-horizontal": "repeat",
+						"wrap-vertical": "repeat",
+						"image-offset-x": 0,
+						"image-offset-y": 0,
+						"image-scale-x": 1,
+						"image-scale-y": 1,
+						"image-angle": 0,
+						"enable-tile-randomization": false,
+						"x-random": 1,
+						"y-random": 1,
+						"angle-random": 1,
+						"blend-margin-x": 0.1,
+						"blend-margin-y": 0.1
+					},
+					"uid": 1181,
+					"sid": 870000000000236,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 4352,
+						"y": 1024,
 						"width": 128,
 						"height": 128,
 						"originX": 0,
@@ -1013,40 +1201,6 @@
 					}
 				},
 				{
-					"type": "Stairway",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Idle",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 1022,
-					"sid": 870000000000029,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 2880,
-						"y": 576,
-						"width": 144,
-						"height": 144,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
 					"type": "Player",
 					"properties": {
 						"initially-visible": true,
@@ -1076,7 +1230,7 @@
 					"locked": false,
 					"world": {
 						"x": 320,
-						"y": 704,
+						"y": 832,
 						"width": 69,
 						"height": 120,
 						"originX": 0.5217391304347826,
@@ -1147,7 +1301,7 @@
 					"locked": false,
 					"world": {
 						"x": 320,
-						"y": 704,
+						"y": 832,
 						"width": 52,
 						"height": 24,
 						"originX": 0.5,
@@ -1370,6 +1524,40 @@
 					}
 				},
 				{
+					"type": "Stairway",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Idle",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1182,
+					"sid": 870000000000237,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 4800,
+						"y": 832,
+						"width": 144,
+						"height": 144,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
 					"type": "EnemyBody",
 					"properties": {
 						"initially-visible": true,
@@ -1378,8 +1566,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 1023,
-					"sid": 870000000000030,
+					"uid": 1183,
+					"sid": 870000000000238,
 					"tags": "",
 					"instanceVariables": {
 						"SpriteType": "enemy_ogre",
@@ -1418,138 +1606,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 704,
-						"y": 576,
-						"width": 72,
-						"height": 36,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "EnemyBody",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 1024,
-					"sid": 870000000000031,
-					"tags": "",
-					"instanceVariables": {
-						"SpriteType": "enemy_slime",
-						"SpriteUid": 0,
-						"State": "idle",
-						"PathCooldown": 0,
-						"PrevX": 0,
-						"HBUid": 0,
-						"HP": 100
-					},
-					"behaviors": {
-						"Pathfinding": {
-							"properties": {
-								"cell-size": 20,
-								"cell-border": 18,
-								"obstacles": "solids",
-								"max-speed": 200,
-								"acceleration": 1000,
-								"deceleration": 2000,
-								"rotate-speed": 135,
-								"rotate-object": false,
-								"diagonals": true,
-								"direct-movement": "to-destination",
-								"enabled": true
-							}
-						},
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1472,
+						"x": 832,
 						"y": 704,
-						"width": 48,
-						"height": 24,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "EnemyBody",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 1025,
-					"sid": 870000000000032,
-					"tags": "",
-					"instanceVariables": {
-						"SpriteType": "enemy_ogre",
-						"SpriteUid": 0,
-						"State": "idle",
-						"PathCooldown": 0,
-						"PrevX": 0,
-						"HBUid": 0,
-						"HP": 100
-					},
-					"behaviors": {
-						"Pathfinding": {
-							"properties": {
-								"cell-size": 20,
-								"cell-border": 18,
-								"obstacles": "solids",
-								"max-speed": 200,
-								"acceleration": 1000,
-								"deceleration": 2000,
-								"rotate-speed": 135,
-								"rotate-object": false,
-								"diagonals": true,
-								"direct-movement": "to-destination",
-								"enabled": true
-							}
-						},
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1856,
-						"y": 320,
 						"width": 72,
 						"height": 36,
 						"originX": 0.5,
@@ -1573,8 +1631,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 1026,
-					"sid": 870000000000033,
+					"uid": 1184,
+					"sid": 870000000000239,
 					"tags": "",
 					"instanceVariables": {
 						"SpriteType": "enemy_slime",
@@ -1613,7 +1671,72 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 2496,
+						"x": 1344,
+						"y": 1088,
+						"width": 48,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "EnemyBody",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 1185,
+					"sid": 870000000000240,
+					"tags": "",
+					"instanceVariables": {
+						"SpriteType": "enemy_slime",
+						"SpriteUid": 0,
+						"State": "idle",
+						"PathCooldown": 0,
+						"PrevX": 0,
+						"HBUid": 0,
+						"HP": 100
+					},
+					"behaviors": {
+						"Pathfinding": {
+							"properties": {
+								"cell-size": 20,
+								"cell-border": 18,
+								"obstacles": "solids",
+								"max-speed": 200,
+								"acceleration": 1000,
+								"deceleration": 2000,
+								"rotate-speed": 135,
+								"rotate-object": false,
+								"diagonals": true,
+								"direct-movement": "to-destination",
+								"enabled": true
+							}
+						},
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2240,
 						"y": 576,
 						"width": 48,
 						"height": 24,
@@ -1624,6 +1747,269 @@
 							1,
 							1,
 							0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "EnemyBody",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 1186,
+					"sid": 870000000000241,
+					"tags": "",
+					"instanceVariables": {
+						"SpriteType": "enemy_ogre",
+						"SpriteUid": 0,
+						"State": "idle",
+						"PathCooldown": 0,
+						"PrevX": 0,
+						"HBUid": 0,
+						"HP": 100
+					},
+					"behaviors": {
+						"Pathfinding": {
+							"properties": {
+								"cell-size": 20,
+								"cell-border": 18,
+								"obstacles": "solids",
+								"max-speed": 200,
+								"acceleration": 1000,
+								"deceleration": 2000,
+								"rotate-speed": 135,
+								"rotate-object": false,
+								"diagonals": true,
+								"direct-movement": "to-destination",
+								"enabled": true
+							}
+						},
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2880,
+						"y": 960,
+						"width": 72,
+						"height": 36,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "EnemyBody",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 1187,
+					"sid": 870000000000242,
+					"tags": "",
+					"instanceVariables": {
+						"SpriteType": "enemy_slime",
+						"SpriteUid": 0,
+						"State": "idle",
+						"PathCooldown": 0,
+						"PrevX": 0,
+						"HBUid": 0,
+						"HP": 100
+					},
+					"behaviors": {
+						"Pathfinding": {
+							"properties": {
+								"cell-size": 20,
+								"cell-border": 18,
+								"obstacles": "solids",
+								"max-speed": 200,
+								"acceleration": 1000,
+								"deceleration": 2000,
+								"rotate-speed": 135,
+								"rotate-object": false,
+								"diagonals": true,
+								"direct-movement": "to-destination",
+								"enabled": true
+							}
+						},
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 3904,
+						"y": 1088,
+						"width": 48,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "EnemyBody",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 1188,
+					"sid": 870000000000243,
+					"tags": "",
+					"instanceVariables": {
+						"SpriteType": "enemy_ogre",
+						"SpriteUid": 0,
+						"State": "idle",
+						"PathCooldown": 0,
+						"PrevX": 0,
+						"HBUid": 0,
+						"HP": 100
+					},
+					"behaviors": {
+						"Pathfinding": {
+							"properties": {
+								"cell-size": 20,
+								"cell-border": 18,
+								"obstacles": "solids",
+								"max-speed": 200,
+								"acceleration": 1000,
+								"deceleration": 2000,
+								"rotate-speed": 135,
+								"rotate-object": false,
+								"diagonals": true,
+								"direct-movement": "to-destination",
+								"enabled": true
+							}
+						},
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 4416,
+						"y": 576,
+						"width": 72,
+						"height": 36,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Compass",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Idle",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1189,
+					"sid": 870000000000244,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 320,
+						"y": 832,
+						"width": 40,
+						"height": 40,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "RunStatus",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "F1N0",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1190,
+					"sid": 870000000000245,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 640,
+						"y": 58,
+						"width": 615,
+						"height": 84,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
 						],
 						"z": 0,
 						"angle": 0
@@ -1690,7 +2076,7 @@
 					"locked": false,
 					"world": {
 						"x": 320,
-						"y": 649,
+						"y": 777,
 						"width": 512,
 						"height": 453.12,
 						"originX": 0.5017921146953405,
@@ -1741,8 +2127,8 @@
 	"sid": 785435027402725,
 	"nonworld-instances": [],
 	"effectTypes": [],
-	"width": 3072,
-	"height": 1280,
+	"width": 4992,
+	"height": 1792,
 	"unboundedScrolling": false,
 	"sampling": "auto",
 	"ambientLight": 0.03,

@@ -85,12 +85,13 @@ function runtimeFixture() {
     types.get(type).push(object); instances.set(object.uid, object);
     return object;
   }
-  for (const name of ['Player', 'collisionbox', 'glowing', 'EnemyBody', 'enemy_ogre', 'hitbox1', 'PlayerHPbar', 'EnemyHPbar', 'HealthFill', 'Arrow', 'test_cb', 'test_sprite', 'enemy_blob', 'enemy_dummy', 'enemy_slime', 'Stairway']) {
+  for (const name of ['Player', 'collisionbox', 'glowing', 'EnemyBody', 'enemy_ogre', 'hitbox1', 'PlayerHPbar', 'EnemyHPbar', 'HealthFill', 'Arrow', 'test_cb', 'test_sprite', 'enemy_blob', 'enemy_dummy', 'enemy_slime', 'Stairway','RunStatus','Compass','Princess','Portcullis','enemy_witch']) {
     types.set(name, []);
     runtime.objects[name] = { getAnimation: key => ({ name: key }), getAllInstances: () => [...types.get(name)], getFirstInstance: () => types.get(name)[0] ?? null, createInstance: (layer, x, y) => create(name, x, y) };
   }
   const player = create('Player'), body = create('collisionbox'), enemy = create('EnemyBody', 1000, 1000);
   create('glowing');
+  runtime.layout = {name:'Gameplay',scrollX:960,scrollY:540}; create('RunStatus'); create('Compass');
   startup(runtime);
   context.initializeGameplay(runtime);
   return { runtime, player, body, enemy, create, instances };
@@ -459,11 +460,48 @@ test('slime winds up, hops, attacks, takes two hits and releases its collider', 
   assert.equal(slime.behaviors.Solid.isEnabled,false);
 });
 
-test('stairs carry health once, expand light and reset on death', () => {
-  const {runtime, player, create, body} = runtimeFixture();
-  const gate = create('Stairway', body.x, body.y);
-  runtime.layout = {name:'Gameplay'};
+test('gates block until death and the witch requires three waves before rescue', () => {
+  const {runtime,create,body,enemy}=runtimeFixture();
+  runtime.layout.name='Floor3';
+  const gate=create('Portcullis',1200,100);
+  gate.behaviors.Solid={isEnabled:true};
+  const boss=create('EnemyBody',2200,800);
+  boss.instVars.SpriteType='enemy_witch';
+  create('Princess',3000,800);
   context.initializeGameplay(runtime);
+  runtime.advance();
+  assert.ok(gate.isVisible && gate.behaviors.Solid.isEnabled);
+  health.damageEnemy(runtime,enemy,100);
+  runtime.advance();
+  assert.ok(!gate.isVisible && !gate.behaviors.Solid.isEnabled);
+  body.x=1900; body.y=800;
+  runtime.advance();
+  for(const [i,count] of [2,2,2,3].entries()){
+    const hp=boss.instVars.HP;
+    health.damageEnemy(runtime,boss,25);
+    assert.equal(boss.instVars.HP,hp);
+    const mobs=runtime.objects.EnemyBody.getAllInstances().filter(e=>e!==boss && e.instVars.State!=='dead');
+    assert.equal(mobs.length,count);
+    for(const e of mobs) health.damageEnemy(runtime,e,100);
+    runtime.advance();
+    assert.equal(runtime.objects.RunStatus.getFirstInstance().animationName,'Strike');
+    if(i===0) runtime.gameTime+=10;
+    else health.damageEnemy(runtime,boss,25);
+    runtime.advance();
+  }
+  assert.equal(boss.instVars.State,'dead');
+  body.x=3000;
+  runtime.advance();
+  assert.equal(runtime.requests.at(-1),'Ending');
+});
+
+test('stairs carry health once, expand light and reset on death', () => {
+  const {runtime, player, create, body, enemy} = runtimeFixture();
+  const gate = create('Stairway', body.x, body.y);
+  runtime.layout = {name:'Gameplay',scrollX:960,scrollY:540};
+  context.initializeGameplay(runtime);
+  runtime.advance(); assert.equal(runtime.requests.length,0);
+  health.damageEnemy(runtime,enemy,100);
   player.instVars.HP = 39;
   for (const name of ['Floor2','Floor3']) {
     const width = state.getEntityState(player).lightWidth;
@@ -496,6 +534,13 @@ for (const [index, name] of ['Gameplay','Floor2','Floor3'].entries()) {
       const left=w.x-w.width*w.originX, top=w.y-w.height*w.originY;
       return x+26<=left || x-26>=left+w.width || y+12<=top || y-12>=top+w.height;
     });
+    const gates=items.filter(o=>o.type==='Portcullis');
+    assert.equal(gates.length,index===2?3:2);
+    for(const {world:g} of gates){
+      const segments=walls.filter(w=>w.x===g.x && w.width===36);
+      assert.ok(segments.some(w=>w.y+w.height/2===g.y-g.height/2));
+      assert.ok(segments.some(w=>w.y-w.height/2===g.y+g.height/2));
+    }
     const spawn = items.find(o=>o.type==='collisionbox').world;
     const queue=[[spawn.x,spawn.y]], visited=new Set();
     for (const [x,y] of queue) {
@@ -504,11 +549,11 @@ for (const [index, name] of ['Gameplay','Floor2','Floor3'].entries()) {
       queue.push([x+32,y],[x-32,y],[x,y+32],[x,y-32]);
     }
     const foes=items.filter(o=>o.type==='EnemyBody');
-    assert.equal(foes.length,4+index*2);
-    assert.equal(new Set(foes.map(o=>o.instanceVariables.SpriteType)).size,2);
+    assert.equal(foes.length,[6,8,7][index]);
+    assert.equal(new Set(foes.map(o=>o.instanceVariables.SpriteType)).size,index===2?3:2);
     const exits=items.filter(o=>o.type==='Stairway');
     assert.equal(exits.length,index===2?0:1);
-    for(const o of [...foes,...exits]) assert.ok(visited.has(o.world.x+','+o.world.y));
+    for(const o of [...foes,...exits,...items.filter(o=>o.type==='Princess')]) assert.ok(visited.has(o.world.x+','+o.world.y));
     assert.ok(visited.has((map.width-192)+',576'));
   });
 }

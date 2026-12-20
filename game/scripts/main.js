@@ -1,3 +1,4 @@
+import { startRooms, updateRooms } from "./encounters.js";
 import { enterFloor, checkExit } from "./floors.js";
 import { updatePush } from "./knockback.js";
 import { installMenu } from "./menu.js";
@@ -16,6 +17,7 @@ globalThis.initializeGameplay = runtime => {
   initializePlayer(runtime);
   enterFloor(runtime);
   spawnEnemies(runtime);
+  if (runtime.layout) startRooms(runtime);
 };
 globalThis.requestPlayerAction = requestAction;
 
@@ -58,11 +60,12 @@ runOnStartup(runtime => {
         continue;
       }
       if (sprite) sprite.colorRgb = runtime.gameTime < state.flashUntil ? [1, 0.4, 0.4] : [1, 1, 1];
-      updateEntityBar(runtime, entity, "EnemyHPbar", 0, definition.barOffsetY);
+      updateEntityBar(runtime, entity, "EnemyHPbar", 0, definition.barOffsetY - (state.lift ?? 0));
       const dx = entity.instVars.State === "attack" ? player.x - entity.x : entity.x - (state.PrevX ?? entity.x);
       if (Math.abs(dx) > 0.1) state.facing = (dx > 0 ? 1 : -1) * (definition.facesLeft ? -1 : 1);
       state.PrevX = entity.x;
     }
+    updateRooms(runtime, player);
     checkExit(runtime, player);
     // Enemy creation and animation changes can alter Z-order. Enforce it last.
     syncPlayerVisual(runtime);

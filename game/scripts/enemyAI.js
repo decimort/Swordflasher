@@ -16,7 +16,7 @@ export function updateEnemy(runtime, entity, sprite, player, definition) {
   }
   const light = runtime.objects.glowing.getFirstInstance();
   // Detect the centre of the torso, not the feet. Follow the attack pulse.
-  const lit = light && light.opacity > 0 && Math.hypot(
+  const lit = state.summoned || light && light.opacity > 0 && Math.hypot(
     (entity.x - light.x) / Math.max(1, Math.abs(light.width) / 2),
     (entity.y + definition.hurtboxOffsetY - light.y) / Math.max(1, Math.abs(light.height) / 2)
   ) <= 1;

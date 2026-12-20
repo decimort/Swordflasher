@@ -1,3 +1,4 @@
+import { cleared } from "./encounters.js";
 import { getEntityState } from "./entityState.js";
 
 export const FLOORS = ["Gameplay", "Floor2", "Floor3"];
@@ -21,9 +22,10 @@ export function enterFloor(runtime) {
 
 export function checkExit(runtime, player) {
   const index = FLOORS.indexOf(runtime.layout?.name);
-  const next = FLOORS[index + 1];
+  const next = FLOORS[index + 1] ?? "Ending";
   if (index < 0 || !next || player._isDead || transfers.has(runtime)) return;
-  const gate = runtime.objects.Stairway.getFirstInstance();
+  if (!cleared(runtime)) return;
+  const gate = (next === "Ending" ? runtime.objects.Princess : runtime.objects.Stairway).getFirstInstance();
   if (!gate || Math.abs(player.x - gate.x) > 54 || Math.abs(player.y - gate.y) > 48) return;
   transfers.set(runtime, { target: next, hp: player.instVars.HP });
   runtime.goToLayout(next);

@@ -19,6 +19,10 @@ export const ENEMY_TYPES = [{
   hurtboxOffsetY: -28, barOffsetY: -92, attackRange: 74,
   runSpeed: 440, attackDuration: 0.8, hitFraction: 0.5,
   knockback: 96, hopDuration: 0.28, hopDelay: 0.42
+}, {
+  id: "witch", spriteType: "enemy_witch", maxHP: 75, knockback: 0,
+  colliderWidth: 60, colliderHeight: 34, hurtboxHeight: 126, barOffsetY: -232,
+  updateAI() {} // The arena controller drives the three phases.
 }];
 
 export function* enemyBodies(runtime) {

@@ -47,7 +47,7 @@ export function damagePlayer(runtime, player, damage) {
 }
 
 export function damageEnemy(runtime, entity, damage) {
-  if (!applyDamage(runtime, entity, damage)) return;
+  if (getEntityState(entity).shielded || !applyDamage(runtime, entity, damage)) return;
   const sprite = entity.instVars.SpriteUid ? runtime.getInstanceByUid(entity.instVars.SpriteUid) : null;
   getEntityState(entity).flashUntil = runtime.gameTime + 0.1;
   if (entity.instVars.HP > 0) return;

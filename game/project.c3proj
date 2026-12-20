@@ -151,7 +151,13 @@
 			"ControlsPanel",
 			"ControlsButton",
 			"enemy_slime",
-			"Stairway"
+			"Stairway",
+			"Portcullis",
+			"Compass",
+			"enemy_witch",
+			"Princess",
+			"RunStatus",
+			"EndPanel"
 		],
 		"subfolders": []
 	},
@@ -170,7 +176,8 @@
 			"Floor3",
 			"Game over",
 			"Credits",
-			"Controls"
+			"Controls",
+			"Ending"
 		],
 		"subfolders": []
 	},
@@ -303,6 +310,14 @@
 					"name": "knockback.js",
 					"type": "application/javascript",
 					"sid": 870000000000171,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "encounters.js",
+					"type": "application/javascript",
+					"sid": 870000000000337,
 					"script-info": {
 						"purpose": "none"
 					}
